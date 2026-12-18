@@ -1,0 +1,14 @@
+{
+  "appId": "app.barakahcircle.ios",
+  "appName": "Barakah Circle",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#090F24"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#E2B357"
+    }
+  }
+}

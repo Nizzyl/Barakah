@@ -426,6 +426,48 @@ label.cta:focus-within,label.ghost:focus-within{outline:3px solid var(--sun);out
 <div id="g-focus" hidden style="display:grid;gap:14px">
 <div class="card" id="gflock" hidden><h3 style="font-size:22px">Beat the scroll with Focus</h3><p class="small">Focus is part of Barakah Pro.</p><a class="cta" href="#me" style="display:grid;place-items:center;text-decoration:none">See Barakah Pro</a></div>
 <div id="gfw" style="display:grid;gap:14px">
+<style>
+.sfc{border-radius:26px;padding:22px 20px;color:#F4F3FA;background:radial-gradient(120% 90% at 100% 0%,rgba(240,169,62,.2),transparent 55%),linear-gradient(160deg,#0B1332,#15245E 58%,#22388C);border:1px solid rgba(240,169,62,.28)}
+.sfc h3{font-size:22px;color:#fff}.sfc .small{color:#C9CEE6}
+.sfc .chips button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)}
+.sfc .chips button[aria-checked=true]{background:#E2B357;border-color:#E2B357;color:#1A1406}
+.sfc .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#E8C27A;margin-top:16px}
+.sfbar{height:12px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0 4px}.sfbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F6B652,#E8992B);border-radius:999px;transition:width .3s}
+.sfc .ghost{color:#fff!important;border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.08)!important}
+#sfp{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:24px;background:radial-gradient(90% 60% at 50% 30%,#22388C 0%,#0B1332 70%);color:#F4F3FA;text-align:center}
+#sfp.open{display:grid}
+#sfp .in{max-width:380px;width:100%;display:grid;gap:14px;justify-items:center}
+#sfp h2{font-size:28px;color:#fff}#sfp p{margin:0;color:#D9DEF2;line-height:1.5}
+.sfring{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(226,179,87,.5);position:relative}
+.sfring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle,rgba(226,179,87,.35),rgba(226,179,87,.05));animation:sfb 5s ease-in-out infinite}
+@keyframes sfb{0%,100%{transform:scale(.7)}50%{transform:scale(1)}}
+.sfring b{position:relative;font-family:"Reem Kufi",sans-serif;font-size:54px;color:#FFD892}
+#sfp .chips{justify-content:center}#sfp .chips button{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)}#sfp .chips button[aria-checked=true]{background:#E2B357;color:#1A1406;border-color:#E2B357}
+#sfp .ghost{color:#fff!important;border-color:rgba(255,255,255,.35)!important;background:transparent!important}
+.sfsteps{margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.5}.sfsteps li{margin:6px 0}
+</style>
+<div class="sfc" id="sfcard">
+<div class="head"><div><div class="lbl" style="margin:0">Niyyah</div><h3>Your daily scroll intention</h3></div><span class="tag" style="background:#E2B357;color:#1A1406">Pro</span></div>
+<p class="small" style="margin:6px 0 0">Set how much short-form video you intend to watch each day. Once it's used up, Reels, TikTok and Shorts stay closed until tomorrow.</p>
+<div class="lbl">Minutes a day on Reels, TikTok and Shorts</div>
+<div class="chips" id="sfmin" role="radiogroup" aria-label="Daily minutes"></div>
+<div class="lbl">Break after each session</div>
+<div class="chips" id="sfbrk" role="radiogroup" aria-label="Break length"></div>
+<div class="lbl">Today</div>
+<div class="sfbar"><i id="sfbari"></i></div>
+<div class="small" id="sfstat" aria-live="polite"></div>
+<button class="cta" type="button" id="sftry" style="margin-top:14px">Try the 5-second pause</button>
+</div>
+<div class="card"><div class="head"><strong>Turn it on: iPhone</strong><span class="tag">5 minutes</span></div>
+<p class="small" style="margin:6px 0 0"><strong>A. Pause before every scroll.</strong> This makes your iPhone open the 5-second pause each time you open one of these apps.</p>
+<ol class="sfsteps"><li>Open the <strong>Shortcuts</strong> app, tap <strong>Automation</strong>, then <strong>+</strong>.</li><li>Choose <strong>App</strong>, tap <strong>Choose</strong> and pick Instagram, TikTok and YouTube. Keep <strong>Is Opened</strong> ticked, and choose <strong>Run Immediately</strong>.</li><li>Tap <strong>New Blank Automation</strong>, add the action <strong>Open URLs</strong>, and paste this link:</li></ol>
+<div class="refbox" style="border-color:var(--line);background:var(--card2)"><code id="sfurl" style="font-size:13px;letter-spacing:0;color:var(--ink);overflow-wrap:anywhere;font-family:inherit"></code><button type="button" id="sfcopy" class="ghost" style="width:auto;min-height:40px;padding:0 14px">Copy</button></div>
+<p class="small" style="margin:14px 0 0"><strong>B. Lock it when your time is up.</strong></p>
+<ol class="sfsteps"><li>Go to <strong>Settings → Screen Time → App Limits → Add Limit</strong>.</li><li>Pick Instagram, TikTok and YouTube, set the limit to <strong id="sflim">30 minutes</strong>, and turn on <strong>Block at End of Limit</strong>.</li><li>To make the lock unbreakable, ask someone you trust to set your Screen Time passcode (see Lock mode).</li></ol>
+<div class="small" id="sfmsg" aria-live="polite" style="margin-top:8px"></div></div>
+<div class="card"><strong>Turn it on: Android</strong>
+<ol class="sfsteps"><li>Open <strong>Settings → Digital Wellbeing</strong>, tap <strong>Dashboard</strong>, and set an <strong>App timer</strong> of <strong id="sflim2">30 minutes</strong> on Instagram, TikTok and YouTube.</li><li>Before opening them, open Barakah Circle and tap <strong>Try the 5-second pause</strong> to start a timed session.</li><li>For a lock you can't undo, let someone you trust manage it with Family Link.</li></ol></div>
+
 <div class="card"><div class="head"><strong>Beat the endless scroll</strong><span class="tag">Pro</span></div>
 <p class="small" style="margin:6px 0 0">No app can remove the Reels, For You or Shorts buttons from inside Instagram, TikTok or YouTube, because Apple and Google don't allow one app to change another. These steps use the controls you do have, and together they work.</p></div>
 <div class="card guard"><strong>1. Put a hard limit on each app</strong>
@@ -643,14 +685,66 @@ textarea.inp{min-height:90px;padding:10px 14px;font-size:13px;resize:vertical}
 <label class="tog"><input type="checkbox" id="nte"> <span>Islamic events<small>The evening before Ashura, Ramadan, Arafah, Eid and other special days</small></span></label>
 <label class="tog"><input type="checkbox" id="ntm"> <span>Midday habit check-in<small>At 12:30, to update your habit tracker</small></span></label>
 <div class="small" id="ntmsg" aria-live="polite" style="margin-top:8px"></div></div>
+<div class="card"><strong>Share Barakah Circle</strong><p class="small" style="margin:6px 0 12px">Invite your family and friends. Every good deed they do from it is a reward for you too, in sha Allah.</p><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=Assalamu%20alaikum%21%20I%E2%80%99m%20using%20Barakah%20Circle%20for%20prayer%20times%2C%20Quran%2C%20adhkar%20and%20good%20deeds%20with%20family.%20Try%20it%20here%3A%20https%3A//claude.ai/artifact/CKCjmd66ysT5pGdBXpwibu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg>Share on WhatsApp</a></div>
+<a class="card link web-only" href="#circle" style="padding:18px"><span><strong>Your Circles</strong><span style="display:block;font-size:13px;font-weight:500;color:#D9DEF2">Family and friends groups for hadith, reflections and good deeds</span></span><span aria-hidden="true">→</span></a>
 <a class="card link" href="#settings" style="padding:18px"><span><strong>Settings</strong><span style="display:block;font-size:13px;font-weight:500;color:#D9DEF2">Accessibility, theme, prayer adjustments and more</span></span><span aria-hidden="true">→</span></a>
 <a class="card link" href="#guard" style="padding:18px"><span><strong>Barakah Guard</strong><span style="display:block;font-size:13px;font-weight:500;color:#D9DEF2">Block haram content on your phone</span></span><span aria-hidden="true">→</span></a>
-<div class="card pro" style="background:linear-gradient(160deg,#131F4C,#233C96 60%,#2E50C2);color:#F4F3FA;border:0">
-<div class="head"><h3 style="font-size:24px">Barakah Pro</h3><span class="tag" style="background:#F0A93E;color:#1A1406">Free at launch</span></div>
-<div class="web-only"><div class="price">£6.99<span> / month</span></div>
-<div style="font-size:14px;color:#D9DEF2">or £49.99 a year, saving 40%</div></div><p class="app-only" style="margin:8px 0 0;font-size:15px;color:#D9DEF2">Every feature is free in this version of the app.</p>
-<ul><li>Focus: a step-by-step plan to beat Reels, For You and Shorts, with a scroll-free streak</li><li class="web-only">Ask: questions about Islam answered with verified Quran verses and a second-pass check</li><li>Recite &amp; check: record your recitation and see every wrong, missed or skipped word in red, with optional tajweed checks, plus typing and hifz tests</li><li>Habit tracker with a green-square chart and midday reminders</li><li>Dunya balance check-ins and reflections</li><li>Tazkiyah: a daily Name of Allah, verse and hadith to learn, reflect on and live, with smart review</li><li>Intentions list with a daily riya' check</li><li>Daily muhasabah journal with a calendar and writing streak</li><li>Tadabbur notes on any ayah of the Quran</li><li>Personal to-do list</li></ul>
-<button class="cta web-only" id="pro">Get Barakah Pro</button>
+<style>
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:999px;background:#25D366;color:#06301A!important;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 6px 18px rgba(37,211,102,.3)}
+.plans{display:grid;gap:14px}
+.plx{position:relative;border-radius:26px;padding:22px 20px;color:#F4F3FA;border:1px solid rgba(240,169,62,.28);background:radial-gradient(120% 90% at 100% 0%,rgba(240,169,62,.16),transparent 55%),linear-gradient(160deg,#0B1332 0%,#15245E 58%,#22388C 100%);box-shadow:0 22px 48px -22px rgba(8,14,40,.75),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+.plx.fam{border:1.5px solid #E2B357;background:radial-gradient(120% 90% at 100% 0%,rgba(240,169,62,.28),transparent 55%),linear-gradient(160deg,#120E2A 0%,#2A1F55 55%,#4B3A8C 100%)}
+.plx .eyb{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#E8C27A}
+.plx h3{font-size:26px;margin-top:6px;color:#fff}
+.plx .price{margin-top:12px;color:#fff}.plx .alt{font-size:14px;color:#C9CEE6;margin-top:2px}
+.plx ul{list-style:none;padding:0;margin:16px 0 18px;display:grid;gap:9px}
+.plx li{display:flex;gap:10px;font-size:14.5px;line-height:1.4;color:#E6E8F5}
+.plx li::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:#E2B357 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%231A1406' stroke-width='2.4' fill='none'/%3E%3C/svg%3E") center/12px no-repeat}
+.plx .rib{position:absolute;top:18px;right:-34px;transform:rotate(35deg);background:linear-gradient(90deg,#F6B652,#E8992B);color:#1A1406;font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 40px;text-transform:uppercase}
+.plx .fine{font-size:12.5px;color:#B9BFDB;margin:10px 0 0;line-height:1.45}
+.plx .ghost{color:#fff!important;border-color:rgba(255,255,255,.35)!important;background:rgba(255,255,255,.08)!important}
+.plx details{margin-top:4px}.plx summary{cursor:pointer;font-size:14px;font-weight:700;color:#E8C27A;min-height:40px;display:flex;align-items:center}
+.refbox{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:14px 16px;border-radius:18px;border:1.5px dashed #E2B357;background:rgba(0,0,0,.18)}
+.refbox code{font-family:"Reem Kufi",sans-serif;font-size:22px;letter-spacing:.12em;color:#FFD892}
+.refbox button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#E2B357;color:#1A1406;font-weight:800}
+.plx .inp{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff;text-transform:uppercase;letter-spacing:.1em}
+.plx .msg{font-size:13.5px;color:#FFD892;margin-top:8px;min-height:1em}
+.plstep{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:14px;color:#E6E8F5;margin-top:10px}.plstep b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(226,179,87,.18);color:#FFD892;font-size:13px}
+</style>
+<div class="plans" id="plans">
+<div class="head" style="padding:4px 6px 0"><div><div class="eyebrow">Membership</div><h3 style="font-size:24px">Choose your plan</h3></div><span class="tag" style="background:#F0A93E;color:#1A1406">Free at launch</span></div>
+
+<div class="plx" id="plpro">
+<div class="eyb">For you</div><h3>Barakah Pro</h3>
+<div class="web-only"><div class="price">£6.99<span> / month</span></div><div class="alt">or £49.99 a year, saving 40%</div></div><p class="app-only alt" style="margin:8px 0 0">Every feature is free in this version of the app.</p>
+<details><summary>Everything included in Pro</summary><ul style="margin-top:6px"><li>Focus: a step-by-step plan to beat Reels, For You and Shorts, with a scroll-free streak</li><li class="web-only">Ask: questions about Islam answered with verified Quran verses and a second-pass check</li><li>Recite &amp; check: record your recitation and see every wrong, missed or skipped word in red, with optional tajweed checks, plus typing and hifz tests</li><li>Habit tracker with a green-square chart and midday reminders</li><li>Dunya balance check-ins and reflections</li><li>Tazkiyah: a daily Name of Allah, verse and hadith to learn, reflect on and live, with smart review</li><li>Intentions list with a daily riya' check</li><li>Daily muhasabah journal with a calendar and writing streak</li><li>Tadabbur notes on any ayah of the Quran</li><li>Personal to-do list</li></ul></details>
+<button class="cta web-only" id="pro" style="margin-top:12px">Get Barakah Pro</button>
+<div id="refown" class="web-only" hidden>
+<div class="plstep"><b>1</b><span>Share your personal code with a friend.</span></div>
+<div class="plstep"><b>2</b><span>They get <strong style="color:#FFD892">2 weeks of Pro free</strong>.</span></div>
+<div class="plstep"><b>3</b><span>After that it's the normal £6.99 a month. They can cancel before the trial ends and pay nothing.</span></div>
+<div class="refbox"><code id="refcode">—</code><button type="button" id="refcopy">Share</button></div>
+<a class="wa" id="refwa" target="_blank" rel="noopener" style="margin-top:10px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg>Send my code on WhatsApp</a>
+<div class="msg" id="refmsg" aria-live="polite"></div>
+</div>
+</div>
+
+<div class="plx fam web-only" id="plfam"><span class="rib">Best value</span>
+<div class="eyb">For your whole household</div><h3>Barakah Family</h3>
+<div class="price">£8.99<span> / month</span></div><div class="alt">Pro for everyone you invite. One bill, paid by one person.</div>
+<ul><li>Every Pro feature for each family member</li><li>A private Family Circle to share hadith, reflections and good deeds</li><li>Gentle nudges that encourage brothers and sisters to do more good</li><li>Each person's streaks, milestones and badges stay private to them</li></ul>
+<button class="cta" id="profam">Start Barakah Family</button>
+<a class="ghost" href="#circle" style="display:grid;place-items:center;text-decoration:none;margin-top:10px">Open your Circles</a>
+</div>
+
+<div class="plx web-only" id="plfriend">
+<div class="eyb">Invited by a friend?</div><h3>2 weeks of Pro, free</h3>
+<p class="alt" style="margin:8px 0 0">Enter the code a Pro member gave you.</p>
+<div id="trialon" hidden><div class="refbox" style="border-style:solid"><span><strong style="color:#FFD892;font-size:18px" id="trialdays"></strong><span class="alt" style="display:block" id="trialend"></span></span></div></div>
+<form id="refform" style="display:grid;gap:10px;margin-top:12px" autocomplete="off"><input class="inp" id="refin" maxlength="12" placeholder="BC-XXXX-XXXX" aria-label="Friend's invite code" spellcheck="false"><button class="ghost" type="submit">Start my free trial</button></form>
+<div class="msg" id="refin_msg" aria-live="polite"></div>
+<p class="fine">No charge during the 2 weeks. When the trial ends, Pro is the normal £6.99 a month unless you cancel first. If you cancel before then, you pay nothing.</p>
+</div>
 </div>
 <div class="card">
 <strong>Backup and restore</strong>
@@ -738,6 +832,57 @@ textarea.inp{min-height:90px;padding:10px 14px;font-size:13px;resize:vertical}
 <p class="small" style="margin:6px 0 0">Barakah Circle, version 1.1. Made with care in the United Kingdom. No ads, no tracking.</p>
 <p class="small" style="margin:6px 0 0">Questions or a mistake to report: <a href="mailto:nizarali.yt@gmail.com" style="color:var(--gold)">nizarali.yt@gmail.com</a></p></div>
 </section>
+<style>
+.ciHero{border-radius:26px;padding:22px 20px;color:#F4F3FA;background:radial-gradient(120% 90% at 100% 0%,rgba(240,169,62,.22),transparent 55%),linear-gradient(160deg,#0B1332,#15245E 58%,#22388C);border:1px solid rgba(240,169,62,.28)}
+.ciHero h3{font-size:24px;color:#fff}.ciHero p{color:#D9DEF2;font-size:14px;margin:6px 0 0}
+.cilist{display:grid;gap:8px;margin-top:12px}
+.ciit{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);text-align:start;font-weight:700;font-size:15px}
+.ciit[aria-pressed=true]{border-color:var(--gold);background:light-dark(#FCF4E4,#1D1A0E)}
+.ciit .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(160deg,#233C96,#2E50C2);color:#FFD892;font-size:18px}
+.ciit.fam .ic{background:linear-gradient(160deg,#2A1F55,#4B3A8C)}
+.ciit small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
+.cikind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cikind label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;border:1.5px solid var(--line);font-weight:700;font-size:14px;cursor:pointer}
+.cikind input{accent-color:#E8992B}
+.ciact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.ciact button{min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.cifeed{display:grid;gap:10px;margin-top:12px}
+.cipost{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card2)}
+.cipost .who{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut)}
+.cipost .who b{color:var(--ink)}
+.cipost .ty{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--goldtx,#B8862B);margin-top:8px}
+.cipost .tx{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.cipost .rx{margin-top:10px;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:13px}
+.cipost .rx[aria-pressed=true]{background:#E2B357;border-color:#E2B357;color:#1A1406}
+.cinudge{border-radius:20px;padding:16px;background:linear-gradient(135deg,light-dark(#FFF6E4,#2A2212),light-dark(#FDECC8,#1D1A0E));border:1px solid light-dark(#F1D79C,#4A3A1A)}
+.cinudge strong{font-family:"Reem Kufi",sans-serif;font-size:18px}
+.ciprv{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut)}
+</style>
+<section class="view" id="v-circle" aria-label="Circles" hidden>
+<div class="ciHero"><div class="eyebrow" style="color:#E8C27A;letter-spacing:.14em;text-transform:uppercase;font-size:11px">Companionship</div><h3>Your Circles</h3><p>Private groups for your family and friends. Share hadith, reflections and good deeds, and encourage each other to do more good.</p></div>
+<div class="card" id="cioff" hidden><strong>Circles need Claude</strong><p class="small" style="margin:6px 0 0" id="cioffmsg">Circles work when you open Barakah Circle in the Claude app or at claude.ai while signed in. In this version, everything else works offline as normal.</p></div>
+<div id="cion" hidden style="display:grid;gap:14px">
+<div class="card"><div class="head"><strong>Your circles</strong><span class="small num" id="cicount"></span></div><div class="cilist" id="cilist"></div><p class="small" id="ciempty" style="margin:10px 0 0" hidden>You're not in a circle yet. Start one for your family, or join with a code.</p></div>
+<div class="card" id="cimain" hidden>
+<div class="head"><div><strong id="ciname"></strong><div class="small" id="cimeta"></div></div><button class="ghost" type="button" id="ciinv" style="width:auto;min-height:40px;padding:0 16px">Invite</button></div>
+<a class="wa" id="ciwa" target="_blank" rel="noopener" style="margin-top:10px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2-.2-.2-.4-.3z"/></svg>Invite on WhatsApp</a>
+<div class="small" id="ciinvmsg" aria-live="polite" style="margin-top:6px"></div>
+<div class="cinudge" style="margin-top:12px"><strong id="cindt"></strong><p class="small" style="margin:4px 0 0" id="cindx"></p><button class="cta" type="button" id="cidid" style="margin-top:10px;min-height:46px;font-size:15px">I did it, share with my circle</button></div>
+<div class="ciact"><button type="button" id="cihad">📜 Share today's hadith</button><button type="button" id="cienc">🤝 Encourage everyone</button></div>
+<form id="ciform" style="margin-top:12px;display:grid;gap:8px"><label class="f" style="margin:0">Share a reflection, a good deed or a message<textarea class="inp" id="citx" maxlength="500" style="font-size:15px;min-height:80px" placeholder="What did you learn or do today?"></textarea></label><button class="ghost" type="submit">Post to circle</button></form>
+<div class="small" id="cimsg" aria-live="polite" style="margin-top:6px"></div>
+<div class="cifeed" id="cifeed"></div>
+<button class="ghost" type="button" id="cileave" style="margin-top:14px;color:#C0392B;border-color:#E8B4AE">Leave this circle</button>
+</div>
+<div class="card"><strong>Start a circle</strong>
+<form id="cinew"><input class="inp" id="cinn" maxlength="40" placeholder="e.g. The Rahman family" aria-label="Circle name" style="margin-top:10px">
+<div class="cikind" role="radiogroup" aria-label="Circle type"><label><input type="radio" name="cik" value="f" checked> Family</label><label><input type="radio" name="cik" value="r"> Friends</label></div>
+<button class="cta" style="margin-top:12px">Create circle</button></form></div>
+<div class="card"><strong>Join a circle</strong><form id="cijoin" style="display:grid;gap:8px;margin-top:10px"><input class="inp" id="cijc" maxlength="14" placeholder="Circle code" aria-label="Circle code" spellcheck="false" style="text-transform:uppercase;letter-spacing:.1em"><button class="ghost">Join</button></form><div class="small" id="cijmsg" aria-live="polite" style="margin-top:6px"></div></div>
+<div class="card ciprv"><span aria-hidden="true">🔒</span><span>Your streaks, milestones and badges are never shared. Only what you choose to post appears in a circle. Posts can be seen by everyone you've shared this app with in Claude, so keep personal details out of them.</span></div>
+</div>
+</section>
+
 
 </main>
 
@@ -746,7 +891,7 @@ textarea.inp{min-height:90px;padding:10px 14px;font-size:13px;resize:vertical}
 .dlg.open{display:grid}
 .dlg>div{background:var(--card);color:var(--ink);border-radius:26px;padding:24px;max-width:420px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.35);max-height:92vh;overflow-y:auto}
 </style>
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div><h3 id="dt" style="font-size:22px">Pro is free while we launch</h3><p>Every Pro feature is already unlocked for you. Paid plans haven't started yet, and you'll never be charged unless you choose to subscribe.</p><button class="cta" id="close">Jazakallahu khayran</button></div></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><div><h3 id="dt" style="font-size:22px">Free while we launch</h3><p>Every Pro and Family feature is already unlocked for you, and Circles are open to everyone. Paid plans haven't started yet, and you'll never be charged unless you choose to subscribe.</p><button class="cta" id="close">Jazakallahu khayran</button></div></div>
 <div class="dlg" id="ob" role="dialog" aria-modal="true" aria-labelledby="obt"><div>
 <svg width="56" height="56" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#F0A93E" stroke-width="1.5"/><circle cx="20" cy="20" r="11" fill="#F0A93E"/><circle cx="25" cy="16" r="10" fill="var(--card)"/></svg>
 <label class="f" style="margin-top:6px">Language<select class="inp" id="olang"></select></label><div class="small" id="olmsg" aria-live="polite"></div>
@@ -770,6 +915,15 @@ textarea.inp{min-height:90px;padding:10px 14px;font-size:13px;resize:vertical}
 :root[data-theme=dark] .nav a[aria-current=page]{color:var(--sun)}
 :root[data-theme=light] .nav a[aria-current=page]{color:var(--teal)}
 </style>
+<div id="sfp" role="dialog" aria-modal="true" aria-labelledby="sfph"><div class="in">
+<div class="sfring" id="sfring"><b id="sfcount">5</b></div>
+<h2 id="sfph">Pause. Breathe.</h2><p id="sfpx">Is this how you want to spend this time? Say SubhanAllah while you wait.</p>
+<div id="sfpick" hidden style="display:grid;gap:10px;width:100%"><div class="small" style="color:#E8C27A;font-weight:800;letter-spacing:.1em;text-transform:uppercase">How long?</div><div class="chips" id="sfses" role="radiogroup" aria-label="Session length"></div>
+<button class="cta" type="button" id="sfgo">Continue</button></div>
+<button class="ghost" type="button" id="sfbrkb">Take a break instead</button>
+<button class="ghost" type="button" id="sfclose" style="border:0!important">Back to Barakah Circle</button>
+</div></div>
+
 <nav class="nav" aria-label="App"><div>
 <a href="#today" data-v="today"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Today</a>
 <a href="#prayer" data-v="prayer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Prayer</a>
@@ -887,6 +1041,7 @@ html.hc{--mut:light-dark(#1E2642,#E3E7F5);--line:light-dark(#7A83A3,#6E79A6);--i
 .aibox{background:var(--card);color:var(--ink);border-radius:26px;max-width:420px;width:100%;padding:24px 22px 20px;text-align:center;border-top:6px solid #DC2626;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);max-height:90vh;overflow:auto}
 .aibox h2{font-size:22px;margin:10px 0 8px}.aibox p{text-align:start;line-height:1.55;margin:0 0 10px;font-size:15px}.aibox p b{color:light-dark(#B91C1C,#FCA5A5)}.aring{width:84px;height:84px}
 #aiok[disabled]{opacity:.45;cursor:not-allowed}
+.aidsa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;margin:4px 0 10px;font-size:15px;font-weight:600;color:var(--mut);cursor:pointer}.aidsa input{width:22px;height:22px;accent-color:#DC2626;margin:0}
 .csearch{position:relative;display:block}.csearch label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 .cres{display:none;margin-top:6px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);max-height:300px;overflow:auto}
 .cres.open{display:block}.cres button{display:block;width:100%;text-align:start;padding:11px 14px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;border-top:1px solid var(--line)}
@@ -897,6 +1052,7 @@ html.hc{--mut:light-dark(#1E2642,#E3E7F5);--line:light-dark(#7A83A3,#6E79A6);--i
 <svg class="aring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="none" stroke="rgba(220,38,38,.18)" stroke-width="7"/><circle id="aiarc" cx="40" cy="40" r="34" fill="none" stroke="#DC2626" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="0" transform="rotate(-90 40 40)"/><text id="aisec" x="40" y="48" text-anchor="middle" font-size="24" font-weight="800" fill="#DC2626">10</text></svg>
 <h2 id="aigt">Please read before you ask</h2>
 <div id="aigd"><p><b>This is not a scholarly opinion.</b> Answers here are written by AI, not by a scholar. They are not a fatwa or a ruling, and they can be wrong or incomplete.</p><p>Use them to learn and to prepare questions. Before you act on anything, especially worship, money, marriage, divorce or health, check it with a qualified scholar or imam you trust.</p></div>
+<label class="aidsa"><input type="checkbox" id="aidsa"> <span>Don't show this again</span></label>
 <button class="cta" id="aiok" disabled>I understand</button></div></div>
 <script>window.BARAKAH_PWA=1;if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 <script src="adhan.js"></script>
@@ -1161,12 +1317,12 @@ function autoTicks(){const P=['fajr','dhuhr','asr','maghrib','isha'];const a=db.
 $('haidhide').addEventListener('click',()=>{setS('pd',true);draw();toast(T_('Period mode is hidden. To show it again, go to Me › Settings › Privacy for sisters.'))});
 
 // AI answers: a disclaimer that must be read (10 second countdown) once per app session
-let aiAck=false,aiT=0;
+let aiAck=false,aiT=0;try{aiAck=localStorage.getItem('barakah_aidsa')==='1'}catch(e){}
 function aiGate(){if(aiAck)return;const g=$('aigate');if(!g.hidden)return;g.hidden=false;let n=10;const ok=$('aiok'),arc=$('aiarc'),sec=$('aisec');ok.disabled=true;ok.textContent=T_('Please read ({0})',n);sec.textContent=n;arc.style.transition='none';arc.setAttribute('stroke-dashoffset','0');
  requestAnimationFrame(()=>{arc.style.transition=ST().rm?'none':'stroke-dashoffset 10s linear';arc.setAttribute('stroke-dashoffset','213.6')});
  clearInterval(aiT);aiT=setInterval(()=>{n--;sec.textContent=Math.max(0,n);if(n>0)ok.textContent=T_('Please read ({0})',n);else{clearInterval(aiT);ok.disabled=false;ok.textContent=T_('I understand');sec.textContent='✓';ok.focus()}},1000);setTimeout(()=>$('aigt').focus&&ok.blur(),0)}
-$('aiok').addEventListener('click',()=>{if($('aiok').disabled)return;aiAck=true;$('aigate').hidden=true;try{$('qai').focus()}catch(e){}});
-$('aigate').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();$('aiok').focus()}if(e.key==='Escape')e.preventDefault()});
+$('aiok').addEventListener('click',()=>{if($('aiok').disabled)return;aiAck=true;if($('aidsa').checked){try{localStorage.setItem('barakah_aidsa','1')}catch(e){}}$('aigate').hidden=true;try{$('qai').focus()}catch(e){}});
+$('aigate').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();(document.activeElement===$('aidsa')&&!$('aiok').disabled?$('aiok'):$('aidsa')).focus()}if(e.key==='Escape')e.preventDefault()});
 
 // ===== Today: order cards by what matters right now =====
 function todayLayout(){const V=$('v-today');if(!V)return;const E=id=>$(id);const now=new Date(),t=times(today0);
@@ -1284,7 +1440,7 @@ $('qnote').textContent=tot>=604?T_('Khatam complete. May Allah accept it.'):T_('
 
 
 const PRO_FREE_PREVIEW=true;
-const proOK=()=>PRO_FREE_PREVIEW||db.pro===true;
+const proOK=()=>PRO_FREE_PREVIEW||db.pro===true||!!(db.trial&&Date.now()<db.trial.e);
 const RECITERS=[['Mishary Rashid Alafasy','Murattal',7],['Abdul Basit Abdus Samad','Murattal',2],['Abdul Basit Abdus Samad','Mujawwad',1],['Abdur-Rahman as-Sudais','Murattal',3],['Saud ash-Shuraym','Murattal',10],['Saad al-Ghamdi','Murattal',13],['Maher al-Muaiqly','Murattal',159],['Mahmoud Khalil al-Husary','Murattal',6],['Mahmoud Khalil al-Husary','Muallim, for learning',12],['Mohamed Siddiq al-Minshawi','Murattal',9],['Yasser ad-Dossary','Murattal',174],['Abu Bakr al-Shatri','Murattal',4],['Hani ar-Rifai','Murattal',5],['Khalifah al-Tunaiji','Murattal',161]];
 $('recl').innerHTML=RECITERS.map((r,i)=>`<a class="srow" href="https://quran.com/reciters/${r[2]}" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span class="n">${i+1}</span><span style="flex:1"><strong>${esc(r[0])}</strong><span class="small" style="display:block">${esc(r[1])}</span></span><span aria-hidden="true">↗</span></a>`).join('');
 const NIYS=['I pray to please Allah alone, not to be seen','I give charity for Allah\'s reward, not for praise','I read the Quran to draw closer to Allah','I fast out of faith and hope of reward','I help others for the sake of Allah'];
@@ -1766,10 +1922,10 @@ $('strsel').addEventListener('change',async e=>{const k=e.target.value;if(!TRM[k
 $('sreset').addEventListener('click',()=>{db.set={};save();applySet();settings();draw();$('smsg').textContent=T_('Settings reset.')});
 $('sexp').addEventListener('click',async()=>{const fn='barakah-circle-data-'+tk+'.json',txt=JSON.stringify(db,null,1);let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}if(dl){try{await dl.save({filename:fn,data:txt});$('smsg').textContent=T_('Your data file is downloading.')}catch(e){$('smsg').textContent=T_('Download was blocked here. Use Copy backup code in Me instead.')}return}try{const b=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);$('smsg').textContent=T_('Your data file is downloading.')}catch(err){$('smsg').textContent=T_('Download was blocked here. Use Copy backup code in Me instead.')}});
 
-const titles={today:'Today',settings:'Settings',events:'Islamic calendar',adhkar:'Adhkar',recite:'Recite & check',prayer:'Prayer times',quran:'Quran',reflect:'Tazkiyah',guard:'Barakah Guard',me:'Me'};
-function subFor(v){const n=(prof().name||'').trim();return{today:(n?T_('Assalamu alaikum')+', '+n+' · ':'')+dateTxt,prayer:loc()?loc().name+' · '+dateTxt:dateTxt,quran:'Finish the whole Quran by Eid',events:'Every special day of the Islamic year',settings:'Accessibility, appearance and more',guard:'Keep haram content off your phone',reflect:'Live what you learn, one day at a time',adhkar:'Morning and evening remembrance',recite:'Recite, and see every slip in red',me:'Settings, badges and your data'}[v]}
+const titles={today:'Today',settings:'Settings',events:'Islamic calendar',adhkar:'Adhkar',recite:'Recite & check',prayer:'Prayer times',quran:'Quran',reflect:'Tazkiyah',guard:'Barakah Guard',me:'Me',circle:'Circles'};
+function subFor(v){const n=(prof().name||'').trim();return{today:(n?T_('Assalamu alaikum')+', '+n+' · ':'')+dateTxt,prayer:loc()?loc().name+' · '+dateTxt:dateTxt,quran:'Finish the whole Quran by Eid',events:'Every special day of the Islamic year',settings:'Accessibility, appearance and more',guard:'Keep haram content off your phone',reflect:'Live what you learn, one day at a time',adhkar:'Morning and evening remembrance',recite:'Recite, and see every slip in red',me:'Settings, badges and your data',circle:'Family and friends, growing in good together'}[v]}
 function route(){let v=location.hash.slice(1);if(!Object.prototype.hasOwnProperty.call(titles,v))v='today';if(v==='quran'||v==='reflect')loadQ();if(v!=='quran'&&typeof pStop==='function')pStop();for(const k in titles)$('v-'+k).hidden=k!==v;document.documentElement.dataset.view=v;$('title').textContent=titles[v];$('sub').textContent=subFor(v);$('hij').textContent=hij;
-document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===v||(v==='adhkar'&&a.dataset.v==='today')||(v==='recite'&&a.dataset.v==='quran')||(v==='events'&&a.dataset.v==='prayer')||(v==='settings'&&a.dataset.v==='me'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(v==='me')fillForm();if(v==='adhkar'){adhkar()}if(v==='recite'){openRecite()}if(v==='events'){events()}if(v==='settings'){settings()}window.scrollTo(0,0)}
+document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===v||(v==='adhkar'&&a.dataset.v==='today')||(v==='recite'&&a.dataset.v==='quran')||(v==='events'&&a.dataset.v==='prayer')||(v==='settings'&&a.dataset.v==='me')||(v==='circle'&&a.dataset.v==='me'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(v==='me')fillForm();if(v==='adhkar'){adhkar()}if(v==='recite'){openRecite()}if(v==='events'){events()}if(v==='settings'){settings()}window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 const vib=n=>{if(!ST().hap)return;if(NATIVE){try{const H=CP('Haptics');if(H){H.impact({style:n>15?'MEDIUM':'LIGHT'});return}}catch(e){}}try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
@@ -1806,6 +1962,146 @@ $('pro').addEventListener('click',()=>{dlg.classList.add('open');setTimeout(()=>
 $('close').addEventListener('click',()=>dlg.classList.remove('open'));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('open')});
 
+// ===== Plans, friend invites and Circles =====
+const RA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>RA[x%RA.length]).join('');
+const refSum=b=>{let h=7;for(const c of b)h=(h*31+RA.indexOf(c)+1)%RA.length;return RA[h]};
+const refNorm=v=>{const m=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').match(/^BC([A-Z0-9]{8})$/);return m?m[1]:null};
+const refOK=c=>!!c&&[...c].every(x=>RA.includes(x))&&refSum(c.slice(0,7))===c[7];
+const refFmt=c=>'BC-'+c.slice(0,4)+'-'+c.slice(4);
+const APPURL='https://nizzyl.github.io/Barakah/';
+const PAUSEURL=NATIVE?'barakah://pause':APPURL+'#pause';
+const trialOn=()=>!!(db.trial&&Date.now()<db.trial.e);
+async function shareTxt(t,msgEl){try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+try{await navigator.clipboard.writeText(t);msgEl.textContent=T_('Copied. Paste it into WhatsApp or a message.')}catch(e){msgEl.textContent=t}}
+function plansUI(){const own=proOK();$('refown').hidden=!own;
+if(own){if(!refOK(db.ref)){db.ref=(()=>{const b=rnd(7);return b+refSum(b)})();save()}$('refcode').textContent=refFmt(db.ref);$('refwa').href='https://wa.me/?text='+encodeURIComponent(refTxt())}
+const t=db.trial;$('trialon').hidden=!t;$('refform').hidden=!!t;
+if(t){const left=Math.max(0,Math.ceil((t.e-Date.now())/864e5));$('trialdays').textContent=left?T_('{0} days of free Pro left',left):T_('Your free trial has ended');
+$('trialend').textContent=(left?T_('Ends {0}.',new Date(t.e).toLocaleDateString(LC,{day:'numeric',month:'long'})):'')+' '+(PRO_FREE_PREVIEW?T_('Paid plans haven\u2019t started yet, so nothing will be charged.'):T_('Cancel before then and you pay nothing.'))}}
+const refTxt=()=>T_('Assalamu alaikum! Try Barakah Pro free for 2 weeks with my code {0}. Open Barakah Circle and enter it under Me \u2192 Invited by a friend: {1}',refFmt(db.ref),APPURL);
+$('refcopy').addEventListener('click',()=>shareTxt(refTxt(),$('refmsg')));
+$('refform').addEventListener('submit',e=>{e.preventDefault();const m=$('refin_msg'),c=refNorm($('refin').value);
+if(db.trial){m.textContent=T_('You\u2019ve already used a friend\u2019s free trial.');return}
+if(!c||!refOK(c)){m.textContent=T_('That code doesn\u2019t look right. Check it and try again.');return}
+if(c===db.ref){m.textContent=T_('That\u2019s your own code. Share it with a friend instead.');return}
+const s=Date.now();db.trial={s,e:s+14*864e5,c};save();$('refin').value='';plansUI();
+m.textContent=T_('Your 2 weeks of free Pro have started. Cancel any time before it ends and you pay nothing.')});
+$('profam').addEventListener('click',()=>{dlg.classList.add('open');setTimeout(()=>$('close').focus(),30)});
+plansUI();
+
+let CDB=null,CU=null,CME=null,CPPL=[],CSEL=null,CLIVE=false,CNAMES={},CQ=Promise.resolve(),CLAST=0,CLEAVE=0,CINIT=null;
+const CTY={h:'Hadith',r:'Reflection',d:'Good deed',e:'Encouragement',m:'Message'};
+const CID=/^[A-Z0-9]{10}$/;
+function cClean(o){o=o&&typeof o==='object'?o:{};const S=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+return{c:(Array.isArray(o.c)?o.c:[]).slice(0,20).filter(x=>x&&CID.test(x.id)).map(x=>({id:x.id,n:S(x.n,40)||'Circle',k:x.k==='r'?'r':'f'})),
+p:(Array.isArray(o.p)?o.p:[]).slice(-80).filter(x=>x&&typeof x.id==='string'&&CID.test(x.c)).map(x=>({id:S(x.id,12),c:x.c,t:own(CTY,x.t)?x.t:'m',x:S(x.x,600),at:Math.min(Number(x.at)||0,Date.now()+6e4)})),
+r:(Array.isArray(o.r)?o.r:[]).filter(x=>typeof x==='string').slice(-300).map(x=>x.slice(0,80))}}
+const mine=()=>CPPL.find(p=>p.id===CME)||{id:CME,c:[],p:[],r:[]};
+function cWrite(f){if(!CLIVE){$('cimsg').textContent=T_('Still connecting. Try again in a moment.');return Promise.resolve(false)}
+CQ=CQ.then(async()=>{const m=mine(),n={c:m.c.map(x=>({...x})),p:m.p.map(x=>({...x})),r:[...m.r]};f(n);n.p=n.p.slice(-80);n.r=n.r.slice(-300);
+await CDB.doc('people/'+CME).set(n);const i=CPPL.findIndex(p=>p.id===CME);const row={id:CME,...cClean(n)};if(i<0)CPPL.push(row);else CPPL[i]=row;ciRender();return true})
+.catch(e=>{$('cimsg').textContent=T_('That didn\u2019t save. Check your connection and try again.');return false});return CQ}
+function ciInit(){if(CINIT)return CINIT;CINIT=(async()=>{try{if(!window.claude||typeof window.claude.use!=='function')return false;
+const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!d||!u)return false;CDB=d;CU=u;CME=await u.id();if(!CME)return false;
+let got=false;const to=setTimeout(()=>{if(!got)$('cimsg').textContent=T_('Circles are taking a while to load. Check your connection.')},10000);
+d.collection('people').onSnapshot(q=>{got=true;clearTimeout(to);if(!(q.metadata&&q.metadata.fromCache))CLIVE=true;CPPL=q.docs.map(s=>({id:s.id,...cClean(s.data())}));ciRender()},
+e=>{clearTimeout(to);$('cimsg').textContent=T_('Circles couldn\u2019t load right now.')});return true}catch(e){return false}})();return CINIT}
+async function ciShow(){$('cioff').hidden=true;$('cion').hidden=true;const ok=await ciInit();$('cioff').hidden=ok;$('cion').hidden=!ok;if(ok)ciRender()}
+const members=id=>CPPL.filter(p=>p.c.some(x=>x.id===id));
+const ciDay=Math.floor(today0.getTime()/864e5);
+async function ciRender(){if(!CME||$('v-circle').hidden)return;const me=mine();
+if(CSEL&&!me.c.some(x=>x.id===CSEL))CSEL=null;if(!CSEL&&me.c.length)CSEL=me.c[0].id;
+$('cicount').textContent=me.c.length?me.c.length:'';$('ciempty').hidden=me.c.length>0;
+$('cilist').innerHTML=me.c.map(x=>{const n=members(x.id).length;return`<button type="button" class="ciit${x.k==='f'?' fam':''}" data-ci="${esc(x.id)}" aria-pressed="${x.id===CSEL}"><span class="ic" aria-hidden="true">${x.k==='f'?'\u{1F3E1}':'\u{1F91D}'}</span><span>${esc(x.n)}<small>${esc(x.k==='f'?T_('Family'):T_('Friends'))} \u00B7 ${n} ${esc(n===1?T_('member'):T_('members'))}</small></span></button>`}).join('');
+$('cimain').hidden=!CSEL;if(!CSEL)return;const cur=me.c.find(x=>x.id===CSEL),mem=members(CSEL);
+$('ciname').textContent=cur.n;$('ciwa').href='https://wa.me/?text='+encodeURIComponent(ciTxt(cur));$('cimeta').textContent=(cur.k==='f'?T_('Family circle'):T_('Friends circle'))+' \u00B7 '+T_('Code')+' '+CSEL.slice(0,5)+'-'+CSEL.slice(5);
+const ch=chals[ciDay%chals.length];$('cindt').textContent=T_('Today\u2019s good deed');$('cindx').textContent=HT(ch);
+const done=db.cidd===tk+CSEL;$('cidid').disabled=done;$('cidid').textContent=done?T_('Shared today. May Allah accept it.'):T_('I did it, share with my circle');
+const posts=[];for(const p of mem)for(const x of p.p)if(x.c===CSEL)posts.push({...x,by:p.id});posts.sort((a,b)=>b.at-a.at);const top=posts.slice(0,50);
+const ids=[...new Set(top.map(x=>x.by).concat(mem.map(m=>m.id)))].filter(i=>!own(CNAMES,i));
+if(ids.length){try{const ps=await CU.profiles(ids);for(const i of ids)CNAMES[i]=(ps&&ps[i]&&ps[i].name)||''}catch(e){}}
+const nm=i=>i===CME?T_('You'):(CNAMES[i]||T_('A member'));
+$('cifeed').innerHTML=top.length?top.map(x=>{const k=x.by+':'+x.id,cnt=mem.filter(m=>m.r.includes(k)).length,on=me.r.includes(k);
+return`<article class="cipost"><div class="who"><b>${esc(nm(x.by))}</b><span>${esc(new Date(x.at).toLocaleString(LC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</span></div><span class="ty">${esc(T_(CTY[x.t]))}</span><div class="tx">${esc(x.x)}</div>${x.by===CME?(cnt?`<div class="small" style="margin-top:8px">${esc(T_('MashaAllah from {0}',cnt))}</div>`:''):`<button type="button" class="rx" data-rx="${esc(k)}" aria-pressed="${on}">${on?'\u2713 ':''}${esc(T_('MashaAllah'))}${cnt?' \u00B7 '+cnt:''}</button>`}</article>`}).join('')
+:`<p class="small" style="margin:0">${esc(T_('No posts yet. Share a hadith or a good deed to get your circle going.'))}</p>`}
+function ciPost(t,x){x=String(x||'').trim().slice(0,500);if(!x||!CSEL)return Promise.resolve(false);
+if(Date.now()-CLAST<3000){$('cimsg').textContent=T_('Please wait a moment before posting again.');return Promise.resolve(false)}CLAST=Date.now();
+const c=CSEL;return cWrite(n=>{n.p.push({id:rnd(10),c,t,x,at:Date.now()})}).then(ok=>{if(ok)$('cimsg').textContent=T_('Shared with your circle.');return ok})}
+$('cilist').addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(!b)return;CSEL=b.dataset.ci;CLEAVE=0;$('cileave').textContent=T_('Leave this circle');$('ciinvmsg').textContent='';ciRender()});
+$('cifeed').addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(!b)return;const k=b.dataset.rx;cWrite(n=>{const i=n.r.indexOf(k);if(i<0)n.r.push(k);else n.r.splice(i,1)})});
+$('ciform').addEventListener('submit',e=>{e.preventDefault();ciPost('m',$('citx').value).then(ok=>{if(ok)$('citx').value=''})});
+$('cihad').addEventListener('click',()=>{const h=hadith[ciDay%hadith.length];ciPost('h',`\u201C${HT(h[0])}\u201D\n\u2014 ${T_('The Prophet \uFDFA')}, ${h[1]}`)});
+const ENC=['Assalamu alaikum, everyone! Let\u2019s each do one extra good deed today. The most beloved deeds to Allah are the consistent ones, even if small.','Reminder for us all: pray on time today, and make dua for each other by name.','Let\u2019s read at least one page of Quran today and share what stood out.','Smiling at your brother or sister is charity. Spread some today!','Who\u2019s giving a little sadaqah today? Even half a date counts.'];
+$('cienc').addEventListener('click',()=>ciPost('e',T_(ENC[Math.floor(Math.random()*ENC.length)])));
+$('cidid').addEventListener('click',()=>{const c=CSEL;ciPost('d',T_('Did today\u2019s good deed: {0}',HT(chals[ciDay%chals.length]))).then(ok=>{if(ok){db.cidd=tk+c;save();ciRender()}})});
+$('cinew').addEventListener('submit',e=>{e.preventDefault();const n=$('cinn').value.trim().slice(0,40);if(!n){$('cinn').focus();return}
+if(mine().c.length>=20){$('cimsg').textContent=T_('You can be in up to 20 circles.');return}
+const k=(document.querySelector('input[name=cik]:checked')||{}).value==='r'?'r':'f',id=rnd(10);
+cWrite(d=>{d.c.push({id,n,k})}).then(ok=>{if(ok){$('cinn').value='';CSEL=id;ciRender();$('ciinvmsg').textContent=T_('Circle created. Tap Invite to send the code to your family or friends.');$('cimain').scrollIntoView({behavior:'smooth',block:'start'})}})});
+$('cijoin').addEventListener('submit',e=>{e.preventDefault();const m=$('cijmsg'),id=String($('cijc').value).toUpperCase().replace(/[^A-Z0-9]/g,'');
+if(!CID.test(id)){m.textContent=T_('Circle codes have 10 letters and numbers.');return}
+if(mine().c.some(x=>x.id===id)){m.textContent=T_('You\u2019re already in this circle.');CSEL=id;ciRender();return}
+const host=CPPL.map(p=>p.c.find(x=>x.id===id)).find(Boolean);if(!host){m.textContent=T_('No circle found with that code. Check it with the person who invited you.');return}
+cWrite(d=>{d.c.push({id,n:host.n,k:host.k})}).then(ok=>{if(ok){$('cijc').value='';m.textContent=T_('You\u2019ve joined {0}.',host.n);CSEL=id;ciRender()}})});
+const ciTxt=c=>T_('Assalamu alaikum! Join our circle \u201C{0}\u201D on Barakah Circle so we can share hadith, reflections and good deeds together. Open the app, go to Me \u2192 Circles and enter the code {1}: {2}',c.n,c.id.slice(0,5)+'-'+c.id.slice(5),APPURL);
+/*SF*/
+// ===== Scroll intention, 5-second pause, breaks and daily lock =====
+const SFK='barakah_sf';let SF={};try{const r=JSON.parse(localStorage.getItem(SFK)||'{}');if(r&&typeof r==='object')SF=r}catch(e){}
+const sfN=(v,d,mx)=>{v=+v;return isFinite(v)&&v>=0&&v<=mx?Math.floor(v):d};
+SF={min:sfN(SF.min,30,240),brk:sfN(SF.brk,15,240),d:typeof SF.d==='string'?SF.d:tk,used:sfN(SF.used,0,1440),until:sfN(SF.until,0,9e15),bu:sfN(SF.bu,0,9e15),opens:sfN(SF.opens,0,1e5)};
+const sfSave=()=>{try{localStorage.setItem(SFK,JSON.stringify(SF))}catch(e){}};
+function sfDay(){const k=key(new Date());if(SF.d!==k){SF.d=k;SF.used=0;SF.until=0;SF.bu=0;SF.opens=0;sfSave()}}
+const sfLeft=()=>Math.max(0,SF.min-SF.used);
+const mins=n=>n===1?T_('1 minute'):T_('{0} minutes',n);
+const hm=t=>new Date(t).toLocaleTimeString(LC,{hour:'2-digit',minute:'2-digit',hourCycle:ST().clk===12?'h12':'h23'});
+function sfChips(el,vals,cur,lab,on){el.innerHTML=vals.map(v=>`<button type="button" role="radio" data-v="${v}" aria-checked="${v===cur}">${esc(lab(v))}</button>`).join('');el.onclick=e=>{const b=e.target.closest('[data-v]');if(b)on(+b.dataset.v)}}
+function sfUI(){sfDay();const now=Date.now();
+sfChips($('sfmin'),[0,10,15,20,30,45,60,90],SF.min,v=>v?T_('{0} min',v):T_('None'),v=>{SF.min=v;sfSave();sfUI()});
+sfChips($('sfbrk'),[5,10,15,30,60],SF.brk,v=>T_('{0} min',v),v=>{SF.brk=v;sfSave();sfUI()});
+$('sfbari').style.width=(SF.min?Math.min(100,SF.used/SF.min*100):100)+'%';
+$('sflim').textContent=SF.min?mins(SF.min):T_('1 minute');$('sflim2').textContent=$('sflim').textContent;
+$('sfurl').textContent=PAUSEURL;
+let st;if(!SF.min)st=T_('Your intention is no short-form video today. May Allah make it easy.');
+else if(SF.used>=SF.min)st=T_('You\u2019ve used all {0} today. Locked until tomorrow, in sha Allah.',mins(SF.min));
+else if(now<SF.until)st=T_('Session running: {0} left (ends {1}).',mins(Math.ceil((SF.until-now)/6e4)),hm(SF.until));
+else if(now<SF.bu)st=T_('On a break until {0}.',hm(SF.bu));
+else st=T_('{0} of {1} used today. {2} left.',SF.used,mins(SF.min),mins(sfLeft()));
+$('sfstat').textContent=st+(SF.opens?' '+T_('Paused {0} times today.',SF.opens):'')}
+async function sfNotify(at,title,body,id){const LN=CP('LocalNotifications');if(!LN)return;try{const p=await LN.requestPermissions();if(p&&p.display&&p.display!=='granted')return;await LN.cancel({notifications:[{id}]}).catch(()=>{});await LN.schedule({notifications:[{id,title,body,schedule:{at:new Date(at)},extra:{route:'guard'}}]})}catch(e){}}
+let sfT=null,sfPick=5;
+function sfOpen(){sfDay();clearInterval(sfT);SF.opens++;sfSave();const p=$('sfp'),now=Date.now();p.classList.add('open');
+$('sfpick').hidden=true;$('sfring').hidden=false;$('sfbrkb').hidden=false;
+const lock=(h,x)=>{$('sfring').hidden=true;$('sfph').textContent=h;$('sfpx').textContent=x;$('sfbrkb').hidden=true;setTimeout(()=>$('sfclose').focus(),30)};
+if(!SF.min)return lock(T_('Not today'),T_('Your intention today is no Reels, TikTok or Shorts. Close the app and do something that brings you closer to Allah.'));
+if(SF.used>=SF.min)return lock(T_('Locked for today'),T_('You set an intention of {0} a day, and you\u2019ve used it. It opens again tomorrow, in sha Allah. Try a page of Quran instead?',mins(SF.min)));
+if(now<SF.until){$('sfring').hidden=true;$('sfph').textContent=T_('Session running');$('sfpx').textContent=T_('{0} left. Go back to the app with the back button at the top left.',mins(Math.ceil((SF.until-now)/6e4)));$('sfbrkb').hidden=false;return}
+if(now<SF.bu)return lock(T_('You\u2019re on a break'),T_('Your break ends at {0}. Use it for dhikr, a walk or a call to family.',hm(SF.bu)));
+let n=5;$('sfcount').textContent=n;$('sfph').textContent=T_('Pause. Breathe.');$('sfpx').textContent=T_('Is this how you want to spend this time? Say SubhanAllah while you wait.');
+sfT=setInterval(()=>{n--;$('sfcount').textContent=Math.max(n,0);if(n<=0){clearInterval(sfT);const left=sfLeft(),opts=[5,10,15,20].filter(v=>v<left);if(!opts.includes(left)&&left<=20)opts.push(left);if(!opts.length)opts.push(left);
+sfPick=Math.min(5,left);sfChips($('sfses'),opts,sfPick,v=>T_('{0} min',v),v=>{sfPick=v;[...$('sfses').children].forEach(b=>b.setAttribute('aria-checked',+b.dataset.v===v))});
+$('sfring').hidden=true;$('sfph').textContent=T_('{0} left today',mins(left));$('sfpx').textContent=T_('Choose a short session. A {0} break starts after it.',mins(SF.brk));$('sfpick').hidden=false;setTimeout(()=>$('sfgo').focus(),30)}},1000)}
+function sfClose(){clearInterval(sfT);$('sfp').classList.remove('open');if(location.hash==='#pause')location.hash='#guard';sfUI()}
+$('sfgo').addEventListener('click',()=>{sfDay();const m=Math.max(1,Math.min(sfPick,sfLeft()));if(!m)return sfOpen();const now=Date.now();SF.used+=m;SF.until=now+m*6e4;SF.bu=SF.until+SF.brk*6e4;sfSave();
+sfNotify(SF.until,T_('Time\u2019s up'),SF.used>=SF.min?T_('That was your last session today. Close the app, in sha Allah.'):T_('Your session is over. Take a {0} break.',mins(SF.brk)),9901);
+if(SF.used<SF.min)sfNotify(SF.bu,T_('Break over'),T_('Your break is finished. Remember your intention.'),9902);
+$('sfpick').hidden=true;$('sfbrkb').hidden=true;$('sfph').textContent=T_('Bismillah');$('sfpx').textContent=T_('You have {0}. Go back to the app with the back button at the top left. We\u2019ll remind you when time is up.',mins(m))});
+$('sfbrkb').addEventListener('click',()=>{const now=Date.now();SF.until=Math.min(SF.until,now);SF.bu=now+SF.brk*6e4;sfSave();sfNotify(SF.bu,T_('Break over'),T_('Your break is finished. Remember your intention.'),9902);
+$('sfring').hidden=true;$('sfpick').hidden=true;$('sfbrkb').hidden=true;$('sfph').textContent=T_('JazakAllahu khayran');$('sfpx').textContent=T_('Break until {0}. Close the app and do something good.',hm(SF.bu))});
+$('sfclose').addEventListener('click',sfClose);
+$('sftry').addEventListener('click',sfOpen);
+$('sfcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(PAUSEURL);$('sfmsg').textContent=T_('Link copied.')}catch(e){$('sfmsg').textContent=T_('Copy was blocked. Press and hold the link to copy it.')}});
+addEventListener('hashchange',()=>{if(location.hash==='#pause')sfOpen();if(location.hash==='#guard')sfUI()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sfp').classList.contains('open'))sfClose()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sfUI()});
+sfUI();if(location.hash==='#pause')setTimeout(sfOpen,0);
+{const AP=CP('App');if(AP){try{AP.addListener('appUrlOpen',e=>{if(/pause/.test(String(e&&e.url||''))){if(location.hash==='#pause')sfOpen();else location.hash='#pause'}})}catch(e){}}}
+
+$('ciinv').addEventListener('click',()=>{const c=mine().c.find(x=>x.id===CSEL);if(c)shareTxt(ciTxt(c),$('ciinvmsg'))});
+$('cileave').addEventListener('click',()=>{if(!CLEAVE||Date.now()-CLEAVE>5000){CLEAVE=Date.now();$('cileave').textContent=T_('Tap again to leave');return}CLEAVE=0;$('cileave').textContent=T_('Leave this circle');const id=CSEL;cWrite(d=>{d.c=d.c.filter(x=>x.id!==id)}).then(()=>{CSEL=null;ciRender()})});
+addEventListener('hashchange',()=>{if(location.hash==='#circle')ciShow();if(location.hash==='#me')plansUI()});
+if(location.hash==='#circle')setTimeout(ciShow,0);
+
 $('bk').addEventListener('click',async()=>{const code='BC1:'+btoa(unescape(encodeURIComponent(JSON.stringify(db))));try{await navigator.clipboard.writeText(code);$('bmsg').textContent='Backup code copied. Keep it somewhere safe, like a note to yourself.'}catch(e){$('rin').value=code;$('bmsg').textContent='Copy was blocked here, so the code is in the box above. Select it and copy it.'}});
 function clean(o){const out={};if(!o||typeof o!=='object'||Array.isArray(o))return null;
 const num=(v,mx)=>{v=+v;return isFinite(v)?Math.max(0,Math.min(mx,Math.floor(v))):0};
@@ -1836,6 +2132,9 @@ else if(k==='tad'&&Array.isArray(v))out.tad=v.filter(x=>x&&Number.isInteger(x.s)
 else if(k==='tt'&&Number.isInteger(+v)&&+v>=1&&+v<=100000)out.tt=+v;
 else if(k==='phc'&&Array.isArray(v))out.phc=v.filter(x=>typeof x==='string').slice(0,10).map(x=>x.slice(0,60));
 else if(k==='prof'&&v&&typeof v==='object'){const p={};if(typeof v.name==='string')p.name=v.name.slice(0,40);if(typeof v.city==='string')p.city=v.city.slice(0,40);const la=+v.lat,lo=+v.lon;if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){p.lat=la;p.lon=lo}if(METHODS.some(m=>m[0]===v.method))p.method=v.method;p.madhab=v.madhab==='h'?'h':'s';if(typeof v.tz==='string'&&/^[A-Za-z_]+(\/[A-Za-z0-9_+\-]+){0,2}$/.test(v.tz))p.tz=v.tz.slice(0,40);if(typeof v.cc==='string'&&/^[A-Z]{2}$/.test(v.cc))p.cc=v.cc;if(typeof v.region==='string')p.region=v.region.slice(0,60);if(v.g==='m'||v.g==='f')p.g=v.g;if(v.ob||v.lat!==undefined||v.city)p.ob=1;out.prof=p}}
+if(typeof o.ref==='string'&&/^[A-Z0-9]{8}$/.test(o.ref))out.ref=o.ref;
+if(o.trial&&typeof o.trial==='object'){const s0=+o.trial.s;if(isFinite(s0)&&s0>0&&s0<=Date.now()+864e5&&typeof o.trial.c==='string'&&/^[A-Z0-9]{8}$/.test(o.trial.c))out.trial={s:s0,e:s0+14*864e5,c:o.trial.c}}
+if(typeof o.cidd==='string'&&o.cidd.length<=30)out.cidd=o.cidd;
 return out}
 $('rs').addEventListener('click',()=>{const s=$('rin').value.trim();if(!s.startsWith('BC1:')||s.length>3e6){$('bmsg').textContent='That doesn\'t look like a Barakah Circle backup code.';return}
 try{const o=clean(JSON.parse(decodeURIComponent(escape(atob(s.slice(4))))));if(!o)throw 0;db=o;save();location.hash='#today';location.reload()}catch(e){$('bmsg').textContent='That code couldn\'t be read. Check you copied all of it.'}});
@@ -1856,7 +2155,7 @@ for(let i=0;i<7;i++){const d=new Date(today0);d.setDate(d.getDate()+i);const t=t
 const list=out.sort((a,b)=>a.schedule.at-b.schedule.at).slice(0,60);if(list.length)await LN.schedule({notifications:list});msg(list.length?'Reminders set for the next 7 days. They refresh each time you open the app.':(f.p||f.a)&&!L0?'Choose your city above so prayer reminders can be worked out.':'')}catch(e){msg('Reminders could not be set on this phone.')}}
 if(NATIVE){const f=db.ntf||{};$('ntp').checked=!!f.p;$('nta').checked=!!f.a;$('ntm').checked=!!f.m;$('nte').checked=!!f.e;
  ['ntp','nta','ntm','nte'].forEach(x=>$(x).addEventListener('change',()=>{db.ntf={p:$('ntp').checked,a:$('nta').checked,m:$('ntm').checked,e:$('nte').checked};save();ntSchedule(true)}));
- const LN=CP('LocalNotifications');if(LN){try{LN.addListener('localNotificationActionPerformed',a=>{const r=a&&a.notification&&a.notification.extra&&a.notification.extra.route;if(['prayer','adhkar','reflect','today','events'].includes(r))location.hash='#'+r})}catch(e){}}
+ const LN=CP('LocalNotifications');if(LN){try{LN.addListener('localNotificationActionPerformed',a=>{const r=a&&a.notification&&a.notification.extra&&a.notification.extra.route;if(['prayer','adhkar','reflect','today','events','guard'].includes(r))location.hash='#'+r})}catch(e){}}
  setTimeout(()=>ntSchedule(false),1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ntSchedule(false)});
  const lab=document.querySelector('label[for="rrec"]');let mr=null,chunks=[],t0=0,tmr=0,stream=null;
  const stopRec=()=>{if(mr&&mr.state!=='inactive')mr.stop()};
