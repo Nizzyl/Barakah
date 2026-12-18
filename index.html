@@ -154,7 +154,7 @@ a.pill{color:inherit;text-decoration:none;display:inline-block;white-space:norma
 <li><b>Send many salawat on the Prophet ﷺ.</b> <span>He told us to send many blessings on him on Friday. Sunan Abi Dawud 1047, sahih.</span></li>
 <li><b>Make dua in the last hour before Maghrib.</b> <span>Friday has an hour when Allah grants what a Muslim asks; seek it in the last hour after Asr. Sunan Abi Dawud 1048, sahih.</span></li>
 <li class="frm"><b>Have a bath and go early.</b> <span>"Anyone of you attending the Friday prayer should take a bath." Sahih al-Bukhari 877.</span></li></ul></div>
-<h2 class="sec">Remembrance</h2>
+<h2 class="sec" id="s-rem">Remembrance</h2>
 <a class="card" href="#adhkar" id="adcard" style="text-decoration:none;color:inherit;display:block">
 <div class="head"><div><strong id="adct">Morning adhkar</strong><div class="small" id="adcs"></div></div><span class="tag num" id="adcp"></span></div>
 <div class="tbar" style="margin-bottom:0"><i id="adcf"></i></div>
@@ -172,7 +172,7 @@ a.pill{color:inherit;text-decoration:none;display:inline-block;white-space:norma
 <div class="head"><div class="num" style="font-family:'Reem Kufi',sans-serif;font-size:26px" id="tbn">0 / 100</div><div class="small" id="tleft" style="font-weight:700"></div></div>
 <button class="ghost" id="reset" style="margin-top:10px">Reset count</button>
 </div>
-<h2 class="sec">Learn</h2>
+<h2 class="sec" id="s-learn">Learn</h2>
 <div class="card" id="c-hadith">
 <div class="head"><div class="eyebrow">Hadith of the day</div><span class="tag" id="ht"></span></div>
 <p id="hd" style="font-family:'Reem Kufi',sans-serif;font-size:21px;line-height:1.35;margin:10px 0"></p>
@@ -183,7 +183,7 @@ a.pill{color:inherit;text-decoration:none;display:inline-block;white-space:norma
 </div>
 </div>
 <a class="card link web-only" href="#reflect" id="askcard" style="padding:18px"><span><strong>Ask a question about Islam</strong><span style="display:block;font-size:13px;font-weight:500;color:var(--mut)">Answers grounded in the Quran, checked twice · Pro</span></span><span aria-hidden="true">→</span></a>
-<h2 class="sec">Good deeds</h2>
+<h2 class="sec" id="s-deeds">Good deeds</h2>
 <div class="card" id="c-deeds">
 <div class="head"><strong>Today's good deeds</strong><span class="small" id="tdd"></span></div>
 <div class="stats num" id="dsum"></div>
@@ -200,7 +200,7 @@ a.pill{color:inherit;text-decoration:none;display:inline-block;white-space:norma
 <button class="item" id="gave" style="width:100%;justify-content:center;margin-top:8px">I gave sadaqah today</button>
 <div class="small" style="margin-top:8px">Barakah Circle is independent and isn't affiliated with One Ummah.</div>
 </div>
-<h2 class="sec">Your progress</h2>
+<h2 class="sec" id="s-prog">Your progress</h2>
 <div class="card" id="c-has">
 <div class="head"><strong>Today's hasanat</strong><span class="tag gold">Resets at midnight</span></div>
 <div class="num" style="font-family:'Reem Kufi',sans-serif;font-size:46px;line-height:1.1;color:var(--goldtx);margin-top:8px" id="hsn">0</div>
@@ -614,7 +614,14 @@ select.inp{appearance:auto}
 textarea.inp{min-height:90px;padding:10px 14px;font-size:13px;resize:vertical}
 </style>
 <section class="view" id="v-me" aria-label="Me" hidden>
-<a class="card link" href="#settings" style="padding:18px"><span><strong>Settings</strong><span style="display:block;font-size:13px;font-weight:500;color:#D9DEF2">Accessibility, theme, prayer adjustments and more</span></span><span aria-hidden="true">→</span></a>
+<div class="card">
+<strong>Your journey</strong>
+<div class="stats num" id="stats"></div>
+</div>
+<div class="card">
+<div class="head"><strong>Badges</strong><span class="small num" id="bcount"></span></div>
+<div class="badges" id="badges"></div>
+</div>
 <div class="card">
 <strong>Profile and prayer settings</strong>
 <label class="f">Language<select class="inp" id="uilang" aria-describedby="uilmsg"></select></label><div class="small" id="uilmsg" aria-live="polite"></div>
@@ -629,22 +636,6 @@ textarea.inp{min-height:90px;padding:10px 14px;font-size:13px;resize:vertical}
 <div class="small" id="fmsg" aria-live="polite" style="margin-top:8px"></div>
 </form>
 </div>
-<div class="card">
-<strong>Your journey</strong>
-<div class="stats num" id="stats"></div>
-</div>
-<div class="card">
-<div class="head"><strong>Badges</strong><span class="small num" id="bcount"></span></div>
-<div class="badges" id="badges"></div>
-</div>
-<div class="card pro" style="background:linear-gradient(160deg,#131F4C,#233C96 60%,#2E50C2);color:#F4F3FA;border:0">
-<div class="head"><h3 style="font-size:24px">Barakah Pro</h3><span class="tag" style="background:#F0A93E;color:#1A1406">Free at launch</span></div>
-<div class="web-only"><div class="price">£6.99<span> / month</span></div>
-<div style="font-size:14px;color:#D9DEF2">or £49.99 a year, saving 40%</div></div><p class="app-only" style="margin:8px 0 0;font-size:15px;color:#D9DEF2">Every feature is free in this version of the app.</p>
-<ul><li>Focus: a step-by-step plan to beat Reels, For You and Shorts, with a scroll-free streak</li><li class="web-only">Ask: questions about Islam answered with verified Quran verses and a second-pass check</li><li>Recite &amp; check: record your recitation and see every wrong, missed or skipped word in red, with optional tajweed checks, plus typing and hifz tests</li><li>Habit tracker with a green-square chart and midday reminders</li><li>Dunya balance check-ins and reflections</li><li>Tazkiyah: a daily Name of Allah, verse and hadith to learn, reflect on and live, with smart review</li><li>Intentions list with a daily riya' check</li><li>Daily muhasabah journal with a calendar and writing streak</li><li>Tadabbur notes on any ayah of the Quran</li><li>Personal to-do list</li></ul>
-<button class="cta web-only" id="pro">Get Barakah Pro</button>
-</div>
-<a class="card link" href="#guard" style="padding:18px"><span><strong>Barakah Guard</strong><span style="display:block;font-size:13px;font-weight:500;color:#D9DEF2">Block haram content on your phone</span></span><span aria-hidden="true">→</span></a>
 <div class="card app-only" id="ntcard"><div class="head"><strong>Reminders</strong><span class="tag">On this phone</span></div>
 <p class="small" style="margin:6px 0 0">Gentle notifications, worked out on your phone from your city's prayer times. Nothing is sent anywhere.</p>
 <label class="tog"><input type="checkbox" id="ntp"> <span>Prayer times<small>A notification when each prayer begins</small></span></label>
@@ -652,6 +643,15 @@ textarea.inp{min-height:90px;padding:10px 14px;font-size:13px;resize:vertical}
 <label class="tog"><input type="checkbox" id="nte"> <span>Islamic events<small>The evening before Ashura, Ramadan, Arafah, Eid and other special days</small></span></label>
 <label class="tog"><input type="checkbox" id="ntm"> <span>Midday habit check-in<small>At 12:30, to update your habit tracker</small></span></label>
 <div class="small" id="ntmsg" aria-live="polite" style="margin-top:8px"></div></div>
+<a class="card link" href="#settings" style="padding:18px"><span><strong>Settings</strong><span style="display:block;font-size:13px;font-weight:500;color:#D9DEF2">Accessibility, theme, prayer adjustments and more</span></span><span aria-hidden="true">→</span></a>
+<a class="card link" href="#guard" style="padding:18px"><span><strong>Barakah Guard</strong><span style="display:block;font-size:13px;font-weight:500;color:#D9DEF2">Block haram content on your phone</span></span><span aria-hidden="true">→</span></a>
+<div class="card pro" style="background:linear-gradient(160deg,#131F4C,#233C96 60%,#2E50C2);color:#F4F3FA;border:0">
+<div class="head"><h3 style="font-size:24px">Barakah Pro</h3><span class="tag" style="background:#F0A93E;color:#1A1406">Free at launch</span></div>
+<div class="web-only"><div class="price">£6.99<span> / month</span></div>
+<div style="font-size:14px;color:#D9DEF2">or £49.99 a year, saving 40%</div></div><p class="app-only" style="margin:8px 0 0;font-size:15px;color:#D9DEF2">Every feature is free in this version of the app.</p>
+<ul><li>Focus: a step-by-step plan to beat Reels, For You and Shorts, with a scroll-free streak</li><li class="web-only">Ask: questions about Islam answered with verified Quran verses and a second-pass check</li><li>Recite &amp; check: record your recitation and see every wrong, missed or skipped word in red, with optional tajweed checks, plus typing and hifz tests</li><li>Habit tracker with a green-square chart and midday reminders</li><li>Dunya balance check-ins and reflections</li><li>Tazkiyah: a daily Name of Allah, verse and hadith to learn, reflect on and live, with smart review</li><li>Intentions list with a daily riya' check</li><li>Daily muhasabah journal with a calendar and writing streak</li><li>Tadabbur notes on any ayah of the Quran</li><li>Personal to-do list</li></ul>
+<button class="cta web-only" id="pro">Get Barakah Pro</button>
+</div>
 <div class="card">
 <strong>Backup and restore</strong>
 <p class="small" style="margin:6px 0 0">Your progress is stored only on this device. Copy your backup code to keep it safe or move it to a new phone.</p>
@@ -877,6 +877,7 @@ html.hc{--mut:light-dark(#1E2642,#E3E7F5);--line:light-dark(#7A83A3,#6E79A6);--i
 #askcard{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}#askcard>span[aria-hidden]{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--lapis);color:#fff}
 #midgo,#hwa,#wa{background:var(--lapis);border-color:var(--lapis);color:#fff}
 .mid{background:var(--card);border-inline-start:5px solid var(--emerald)}
+#v-me .link{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}#v-me .link span span{color:var(--mut)!important}#v-me .link>span[aria-hidden]{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--lapis);color:#fff}
 #c-has .num{font-size:46px}
 .hbtns{display:flex;align-items:center;gap:8px;flex:none}.hhide{min-height:36px;padding:0 12px;font-size:13px;width:auto}.haid.inset .hhide{display:none}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;z-index:70;background:#151F3E;color:#fff;border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.45;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);animation:tin .25s ease}
@@ -1112,7 +1113,7 @@ $('wa').href='https://wa.me/?text='+encodeURIComponent(msg);$('copy').dataset.ms
 const g=db.guard||{};$('gdone').textContent=g.on?'Guard is on ✓':'I\'ve turned Guard on';$('gdone').classList.toggle('on',!!g.on);
 $('nsb').textContent=T.ns?'Scroll-free today ✓':'I stayed scroll-free today';
 $('ldone').textContent=g.lock?'Lock mode is on ✓':'Lock mode is on? Tap to confirm';
-prayerView();me();if(typeof reflect==='function')reflect();goodDeeds();adCard();if(!proOK()||$('v-reflect').hidden)midday();$('gave').textContent=T.done.sadaqah?'Sadaqah given today ✓':'I gave sadaqah today';$('gave').classList.toggle('on',!!T.done.sadaqah);try{celeCheck()}catch(e){}try{friUI();haidUI()}catch(e){}}
+prayerView();me();if(typeof reflect==='function')reflect();goodDeeds();adCard();if(!proOK()||$('v-reflect').hidden)midday();$('gave').textContent=T.done.sadaqah?'Sadaqah given today ✓':'I gave sadaqah today';$('gave').classList.toggle('on',!!T.done.sadaqah);try{celeCheck()}catch(e){}try{friUI();haidUI();todayLayout()}catch(e){}}
 
 
 // ===== Living sky =====
@@ -1166,13 +1167,28 @@ function aiGate(){if(aiAck)return;const g=$('aigate');if(!g.hidden)return;g.hidd
  clearInterval(aiT);aiT=setInterval(()=>{n--;sec.textContent=Math.max(0,n);if(n>0)ok.textContent=T_('Please read ({0})',n);else{clearInterval(aiT);ok.disabled=false;ok.textContent=T_('I understand');sec.textContent='✓';ok.focus()}},1000);setTimeout(()=>$('aigt').focus&&ok.blur(),0)}
 $('aiok').addEventListener('click',()=>{if($('aiok').disabled)return;aiAck=true;$('aigate').hidden=true;try{$('qai').focus()}catch(e){}});
 $('aigate').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();$('aiok').focus()}if(e.key==='Escape')e.preventDefault()});
+
+// ===== Today: order cards by what matters right now =====
+function todayLayout(){const V=$('v-today');if(!V)return;const E=id=>$(id);const now=new Date(),t=times(today0);
+ let adTop=false,adDone=false;try{const w=adNow(),[dn,tt]=adProg(T,w);adDone=dn>=tt;if(!adDone&&t)adTop=w==='morning'?(now>=t.fajr&&now<t.dhuhr):(now>=t.asr&&now<t.isha)}catch(e){}
+ const friTop=isFri(today0)&&(!t||now<t.asr);
+ const chalDone=!!T.chal,sadDone=!!T.done.sadaqah;
+ const order=['nextc','mid','gask','c-pray','haidcard'];
+ if(friTop)order.push('fricard');if(adTop)order.push('adcard');
+ order.push('s-rem');if(!adTop&&!adDone)order.push('adcard');order.push('c-dhikr');if(!adTop&&adDone)order.push('adcard');
+ order.push('s-learn');if(!friTop)order.push('fricard');order.push('c-hadith','askcard');
+ order.push('s-deeds');const dd=[['c-chal',chalDone],['c-sad',sadDone]];dd.sort((a,b)=>a[1]-b[1]);for(const[x]of dd)order.push(x);
+ order.push('s-prog','c-deeds','c-has','c-share');
+ let changed=false;let prev=null;for(const id of order){const el=E(id);if(!el||el.parentElement!==V&&!(id==='haidcard'))continue;if(el.parentElement!==V)continue;const want=prev?prev.nextElementSibling:V.firstElementChild;if(want!==el){prev?prev.after(el):V.prepend(el);changed=true}prev=el}
+ // hide a section title when none of its cards are showing
+ const secs=['s-rem','s-learn','s-deeds','s-prog'];for(const s of secs){let n=E(s).nextElementSibling,any=false;while(n&&!n.classList.contains('sec')){if(!n.hidden&&getComputedStyle(n).display!=='none')any=true;n=n.nextElementSibling}E(s).hidden=!any}}
 function friUI(){$('gask').hidden=!!gen()||!prof().ob;const on=isFri(today0);$('fricard').hidden=!on;if(!on)return;const g=gen();
  $('frisub').textContent=g==='f'?T_('Jumu\'ah prayer is not required for women. You may attend it, or pray Dhuhr as usual.'):g==='m'?T_('Today Jumu\'ah replaces Dhuhr. Check your mosque for the khutbah time.'):T_('On Friday, men pray Jumu\'ah in place of Dhuhr. For women it is optional.');
  for(const li of $('fricard').querySelectorAll('.frm'))li.hidden=g==='f'}
 $('frikahf').addEventListener('click',async()=>{location.hash='#quran';await loadQ();openS(17)});
 const PN={fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
 function nextP(){const t=times(today0);if(!t)return null;const n=new Date();for(const k of['fajr','dhuhr','asr','maghrib','isha'])if(t[k]>n)return[k,t[k]];const tm=new Date(today0);tm.setDate(tm.getDate()+1);const t2=times(tm);return t2?['fajr',t2.fajr]:null}
-function tick(){try{skyNow()}catch(e){}const l=loc(),n=nextP();if(!l||!n){$('nxn').textContent='Set your city';$('nxc').textContent=T_('Tap to set up prayer times');$('nxt').textContent='';$('nxcity').textContent='';$('nextc').href='#me';return}
+function tick(){try{skyNow();todayLayout()}catch(e){}const l=loc(),n=nextP();if(!l||!n){$('nxn').textContent='Set your city';$('nxc').textContent=T_('Tap to set up prayer times');$('nxt').textContent='';$('nxcity').textContent='';$('nextc').href='#me';return}
 $('nextc').href='#prayer';const ms=n[1]-new Date(),hh=Math.floor(ms/36e5),mm=Math.floor(ms%36e5/6e4);
 $('nxn').textContent=pnm(n[0],n[1]);$('nxc').textContent=hh?T_('in {0}h {1}m',hh,mm):T_('in {0}m',mm);$('nxt').textContent=fmtT(n[1]);$('nxcity').textContent=l.name;
 document.querySelectorAll('#ptimes .prow').forEach(r=>r.classList.toggle('nx',r.dataset.k===n[0]&&n[1].getDate()===now.getDate()))}
@@ -1412,7 +1428,7 @@ $('hleg').innerHTML=id==='all'?'Less <i style="width:12px;height:12px;border-rad
 $('hview').addEventListener('click',e=>{const b=e.target.closest('[data-hv]');if(!b)return;db.hview=b.dataset.hv;save();chart(hsel())});
 $('hbl').addEventListener('click',e=>{const b=e.target.closest('[data-hvr]');if(!b)return;db.hview=b.dataset.hvr;save();chart(hsel());$('heat').scrollIntoView({block:'center'})});
 
-function midday(){const sel=hsel(),left=sel.filter(id=>!hDone(id,T)).length,hr=new Date().getHours();const show=proOK()&&sel.length&&left>0&&hr>=12&&db.midd!==tk;$('mid').hidden=!show;if(show){const n=(prof().name||'').trim();$('midt').textContent=T_("Assalamu alaikum{0}. You've done {1} of {2} habits so far today. When you have a moment, take a look and update your tracker. Every small step counts.",n?' '+n:'',sel.length-left,sel.length)}}
+function midday(){const sel=hsel(),left=sel.filter(id=>!hDone(id,T)).length,hr=new Date().getHours();let late=hr>=19;try{const t=times(today0);if(t)late=new Date()>=t.maghrib}catch(e){}const show=proOK()&&sel.length&&left>0&&hr>=12&&!late&&db.midd!==tk;$('mid').hidden=!show;if(show){const n=(prof().name||'').trim();$('midt').textContent=T_("Assalamu alaikum{0}. You've done {1} of {2} habits so far today. When you have a moment, take a look and update your tracker. Every small step counts.",n?' '+n:'',sel.length-left,sel.length)}}
 $('midgo').addEventListener('click',()=>{db.tzt='h';db.midd=tk;save();location.hash='#reflect'});
 $('midno').addEventListener('click',()=>{db.midd=tk;save();midday()});
 const AREAS=[['health','Health and body'],['family','Family'],['work','Work or study'],['money','Money'],['rest','Rest and sleep'],['friends','Friends and community']];
@@ -1439,7 +1455,7 @@ $('dsum').innerHTML=dd.map(s=>`<div><span class="small">${s[0]}</span><b>${s[1]}
 
 const ADHKAR=[["both", "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةٞ وَلَا نَوۡمٞۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءٖ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ ﴿٢٥٥﴾", "Allah: none has the right to be worshiped except Him, the Ever-Living, All-Sustaining. Neither drowsiness overtakes Him nor sleep. To Him belongs all that is in the heavens and all that is on earth. Who is there that can intercede with Him except with His permission? He knows what was before them and what will be after them, while they encompass nothing of His knowledge, except what He wills. His Kursī [footstool] extends over the heavens and earth, and safeguarding of both does not weary Him, for He is the Most High, Most Great", 1, "Ayat al-Kursi, al-Baqarah 2:255 · English by Rowwad Translation Center"], ["both", "قُلۡ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾ ٱللَّهُ ٱلصَّمَدُ ﴿٢﴾ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ﴿٣﴾ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ ﴿٤﴾", "(1) Say: He is Allah, the One (2) Allah, the Eternal Refuge (3) He neither begets nor is He begotten (4) and there is none comparable to Him.”", 3, "Al-Ikhlas, 112 · English by Rowwad Translation Center"], ["both", "قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾", "(1) Say, “I seek refuge with the Lord of the daybreak (2) from the harm of all what He has created (3) from the harm of night’s darkness when it spreads around (4) from the harm of the sorceresses who blow on knots (5) and from the harm of the envier when he envies", 3, "Al-Falaq, 113 · English by Rowwad Translation Center"], ["both", "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾ مَلِكِ ٱلنَّاسِ ﴿٢﴾ إِلَٰهِ ٱلنَّاسِ ﴿٣﴾ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ﴿٤﴾ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ ﴿٥﴾ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ ﴿٦﴾", "(1) Say, “I seek refuge with the Lord of mankind (2) the Sovereign of mankind (3) the God of mankind (4) from the harm of the lurking whisperer (5) who whispers into the hearts of mankind (6) from among jinn and mankind.”", 3, "An-Nas, 114 · English by Rowwad Translation Center"], ["morning", "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "We have entered the morning, and the whole kingdom belongs to Allah. All praise is for Allah. There is no god but Allah alone, with no partner. His is the kingdom and His is the praise, and He has power over all things. My Lord, I ask You for the good of this day and the good after it, and I seek refuge in You from the evil of this day and the evil after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.", 1, "Sahih Muslim"], ["evening", "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "We have entered the evening, and the whole kingdom belongs to Allah. All praise is for Allah. There is no god but Allah alone, with no partner. His is the kingdom and His is the praise, and He has power over all things. My Lord, I ask You for the good of this night and the good after it, and I seek refuge in You from the evil of this night and the evil after it. My Lord, I seek refuge in You from laziness and the misery of old age. My Lord, I seek refuge in You from punishment in the Fire and punishment in the grave.", 1, "Sahih Muslim"], ["morning", "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ", "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die, and to You is the resurrection.", 1, "Jami at-Tirmidhi"], ["evening", "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ", "O Allah, by You we enter the evening and by You we enter the morning, by You we live and by You we die, and to You is the final return.", 1, "Jami at-Tirmidhi"], ["both", "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", "Sayyid al-Istighfar, the best way to seek forgiveness: O Allah, You are my Lord. There is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favour upon me, and I acknowledge my sin, so forgive me, for none forgives sins except You.", 1, "Sahih al-Bukhari"], ["both", "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ", "O Allah, grant me well-being in my body. O Allah, grant me well-being in my hearing. O Allah, grant me well-being in my sight. There is no god but You. O Allah, I seek refuge in You from disbelief and poverty, and I seek refuge in You from the punishment of the grave. There is no god but You.", 3, "Sunan Abi Dawud"], ["both", "حَسۡبِيَ ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَۖ عَلَيۡهِ تَوَكَّلۡتُۖ وَهُوَ رَبُّ ٱلۡعَرۡشِ ٱلۡعَظِيمِ", "Allah is sufficient for me. There is no god but He. In Him I put my trust, and He is the Lord of the Mighty Throne.", 7, "At-Tawbah 9:129, recited as in Sunan Abi Dawud"], ["both", "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", "In the name of Allah, with whose name nothing on earth or in the heavens can cause harm, and He is the All-Hearing, the All-Knowing.", 3, "Sunan Abi Dawud and Jami at-Tirmidhi"], ["both", "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا", "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad, peace and blessings be upon him, as my Prophet.", 3, "Sunan Abi Dawud"], ["both", "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَىٰ نَفْسِي طَرْفَةَ عَيْنٍ", "O Ever-Living, O Self-Sustaining, by Your mercy I seek help. Set right all my affairs, and do not leave me to myself even for the blink of an eye.", 1, "Al-Hakim"], ["both", "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", "There is no god but Allah alone, with no partner. His is the kingdom and His is the praise, and He has power over all things.", 10, "As collected in Hisn al-Muslim"], ["morning", "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ", "Glory be to Allah and praise be to Him, as many times as the number of His creation, as much as pleases Him, as heavy as His Throne, and as much as the ink of His words.", 3, "Sahih Muslim"], ["evening", "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "I seek refuge in the perfect words of Allah from the evil of what He has created.", 3, "Sahih Muslim"], ["both", "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "Glory be to Allah and praise be to Him.", 100, "Sahih Muslim"], ["morning", "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", "I seek Allah’s forgiveness and turn to Him in repentance.", 100, "Sahih al-Bukhari and Sahih Muslim"], ["both", "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ", "O Allah, send prayers and peace upon our Prophet Muhammad.", 10, "At-Tabarani"]];
 const adList=w=>ADHKAR.map((x,i)=>[x,i]).filter(([x])=>x[0]==='both'||x[0]===w);
-const adNow=()=>new Date().getHours()<15?'morning':'evening';
+const adNow=()=>{try{const t=times(today0);if(t)return new Date()<t.asr?'morning':'evening'}catch(e){}return new Date().getHours()<15?'morning':'evening'};
 let adW=adNow();
 const adState=w=>{const a=T.adh||(T.adh={});return a[w[0]]||(a[w[0]]={})};
 const adProg=(d,w)=>{const L2=adList(w),st=d&&d.adh&&d.adh[w[0]]||{};return[L2.filter(([x,i])=>(st[i]||0)>=x[3]).length,L2.length]};
@@ -1819,7 +1835,7 @@ else if(k==='todo'&&Array.isArray(v))out.todo=v.filter(x=>x&&typeof x.t==='strin
 else if(k==='tad'&&Array.isArray(v))out.tad=v.filter(x=>x&&Number.isInteger(x.s)&&x.s>=0&&x.s<114&&Number.isInteger(x.a)&&x.a>=0&&x.a<300&&typeof x.t==='string').slice(0,2000).map(x=>({s:x.s,a:x.a,t:x.t.slice(0,2000),ts:isFinite(+x.ts)?+x.ts:Date.now()}));
 else if(k==='tt'&&Number.isInteger(+v)&&+v>=1&&+v<=100000)out.tt=+v;
 else if(k==='phc'&&Array.isArray(v))out.phc=v.filter(x=>typeof x==='string').slice(0,10).map(x=>x.slice(0,60));
-else if(k==='prof'&&v&&typeof v==='object'){const p={};if(typeof v.name==='string')p.name=v.name.slice(0,40);if(typeof v.city==='string')p.city=v.city.slice(0,40);const la=+v.lat,lo=+v.lon;if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){p.lat=la;p.lon=lo}if(METHODS.some(m=>m[0]===v.method))p.method=v.method;p.madhab=v.madhab==='h'?'h':'s';if(typeof v.tz==='string'&&/^[A-Za-z_]+(\/[A-Za-z0-9_+\-]+){0,2}$/.test(v.tz))p.tz=v.tz.slice(0,40);if(typeof v.cc==='string'&&/^[A-Z]{2}$/.test(v.cc))p.cc=v.cc;if(typeof v.region==='string')p.region=v.region.slice(0,60);if(v.g==='m'||v.g==='f')p.g=v.g;p.ob=1;out.prof=p}}
+else if(k==='prof'&&v&&typeof v==='object'){const p={};if(typeof v.name==='string')p.name=v.name.slice(0,40);if(typeof v.city==='string')p.city=v.city.slice(0,40);const la=+v.lat,lo=+v.lon;if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){p.lat=la;p.lon=lo}if(METHODS.some(m=>m[0]===v.method))p.method=v.method;p.madhab=v.madhab==='h'?'h':'s';if(typeof v.tz==='string'&&/^[A-Za-z_]+(\/[A-Za-z0-9_+\-]+){0,2}$/.test(v.tz))p.tz=v.tz.slice(0,40);if(typeof v.cc==='string'&&/^[A-Z]{2}$/.test(v.cc))p.cc=v.cc;if(typeof v.region==='string')p.region=v.region.slice(0,60);if(v.g==='m'||v.g==='f')p.g=v.g;if(v.ob||v.lat!==undefined||v.city)p.ob=1;out.prof=p}}
 return out}
 $('rs').addEventListener('click',()=>{const s=$('rin').value.trim();if(!s.startsWith('BC1:')||s.length>3e6){$('bmsg').textContent='That doesn\'t look like a Barakah Circle backup code.';return}
 try{const o=clean(JSON.parse(decodeURIComponent(escape(atob(s.slice(4))))));if(!o)throw 0;db=o;save();location.hash='#today';location.reload()}catch(e){$('bmsg').textContent='That code couldn\'t be read. Check you copied all of it.'}});
