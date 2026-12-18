@@ -141,6 +141,19 @@ a.pill{color:inherit;text-decoration:none;display:inline-block;white-space:norma
 <div class="list" id="list"></div>
 <div class="week" id="week" aria-label="Last 7 days"></div>
 </div>
+<div class="card" id="gask" hidden><strong>Are you a brother or a sister?</strong><p class="small" style="margin:4px 0 10px">So the app can show Jumu'ah correctly and offer period mode for sisters. Saved only on this phone.</p><div class="seg2"><button class="ghost" type="button" data-g="m">Brother</button><button class="ghost" type="button" data-g="f">Sister</button></div></div>
+<div class="card fri" id="fricard" hidden><strong id="frih">Jumu'ah Mubarak</strong><p class="small" id="frisub" style="margin:4px 0 10px"></p>
+<ul class="frl"><li><b>Read Surah al-Kahf.</b> <span>"Whoever reads Surat al-Kahf on Friday, light will shine for him between the two Fridays." Reported by al-Hakim; graded authentic by al-Albani.</span> <button class="ghost cgeo" id="frikahf" type="button">Open al-Kahf</button></li>
+<li><b>Send many salawat on the Prophet ﷺ.</b> <span>He told us to send many blessings on him on Friday. Sunan Abi Dawud 1047, sahih.</span></li>
+<li><b>Make dua in the last hour before Maghrib.</b> <span>Friday has an hour when Allah grants what a Muslim asks; seek it in the last hour after Asr. Sunan Abi Dawud 1048, sahih.</span></li>
+<li class="frm"><b>Have a bath and go early.</b> <span>"Anyone of you attending the Friday prayer should take a bath." Sahih al-Bukhari 877.</span></li></ul></div>
+<div class="card haid" id="haidcard" hidden><div class="hrow"><div><strong>Period mode</strong><p class="small" id="haidsub" style="margin:2px 0 0">Private to this phone. Turn on when your period starts.</p></div><button class="sw" id="haidsw" role="switch" aria-checked="false" aria-label="Period mode"><i></i></button></div>
+<div id="haidinfo" hidden><ul class="frl" style="margin-top:12px"><li><b>You don't pray, and you don't make up these prayers.</b> <span>Sahih Muslim 335.</span></li>
+<li><b>In Ramadan you don't fast; you make up those days later.</b> <span>Aisha: "We were ordered to make up the fasts but not the prayers." Sahih Muslim 335c.</span></li>
+<li><b>Dhikr, dua, salawat and listening to the Quran still bring reward.</b> <span>Your streaks are kept safe while period mode is on.</span></li>
+<li><b>Reciting the Quran during a period:</b> <span>scholars differ. Follow your madhab or ask a scholar you trust.</span></li>
+<li><b>When it ends, make ghusl and start praying again.</b> <span>Ask a scholar about any prayer whose time began or ended around then.</span></li></ul>
+<div class="qf" id="qfbox" hidden><b id="qfn"></b><div style="display:flex;gap:8px;margin-top:8px"><button class="ghost cgeo" id="qfplus" type="button">I made up a fast</button><button class="ghost cgeo" id="qfminus" type="button">Undo</button></div></div></div></div>
 <a class="card" href="#adhkar" id="adcard" style="text-decoration:none;color:inherit;display:block">
 <div class="head"><div><strong id="adct">Morning adhkar</strong><div class="small" id="adcs"></div></div><span class="tag num" id="adcp"></span></div>
 <div class="tbar" style="margin-bottom:0"><i id="adcf"></i></div>
@@ -604,6 +617,7 @@ textarea.inp{min-height:90px;padding:10px 14px;font-size:13px;resize:vertical}
 <div class="f csearch"><label for="fcq">City or town</label><input class="inp" id="fcq" type="search" placeholder="Search any city in the world" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fcres"><div class="cres" id="fcres" role="listbox" aria-label="Matching places"></div><div class="csel small" id="fcsel" aria-live="polite"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ghost cgeo" id="fcgeo">Use my current location</button><button type="button" class="ghost cgeo" id="fcman">Enter coordinates</button></div></div>
 <div id="fcustom" hidden style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><label class="f">Latitude<input class="inp" id="flat" inputmode="decimal" maxlength="12"></label><label class="f">Longitude<input class="inp" id="flon" inputmode="decimal" maxlength="12"></label></div>
 <label class="f">Calculation method<select class="inp" id="fmeth"></select></label>
+<fieldset class="f gpick"><legend>I am a</legend><div class="seg2"><label><input type="radio" name="fg" value="m"><span>Brother</span></label><label><input type="radio" name="fg" value="f"><span>Sister</span></label></div></fieldset>
 <label class="f">Asr time<select class="inp" id="fmad"><option value="s">Standard (Shafi'i, Maliki, Hanbali)</option><option value="h">Hanafi</option></select></label>
 <button class="cta" style="margin-top:16px">Save settings</button>
 <div class="small" id="fmsg" aria-live="polite" style="margin-top:8px"></div>
@@ -731,7 +745,9 @@ textarea.inp{min-height:90px;padding:10px 14px;font-size:13px;resize:vertical}
 <p style="margin:8px 0 0;color:var(--mut)">Welcome to Barakah Circle. Set your city once and you'll get prayer times, the Qibla and your Ramadan timetable.</p>
 <label class="f">Your name (optional)<input class="inp" id="oname" maxlength="40" autocomplete="given-name"></label>
 <div class="f csearch"><label for="ocq">City or town</label><input class="inp" id="ocq" type="search" placeholder="Search any city in the world" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ocres"><div class="cres" id="ocres" role="listbox" aria-label="Matching places"></div><div class="csel small" id="ocsel" aria-live="polite"></div><button type="button" class="ghost cgeo" id="ocgeo">Use my current location</button></div>
+<fieldset class="f gpick"><legend>I am a</legend><div class="seg2"><label><input type="radio" name="og" value="m"><span>Brother</span></label><label><input type="radio" name="og" value="f"><span>Sister</span></label></div></fieldset>
 <label class="f">Asr time<select class="inp" id="omad"><option value="s">Standard (Shafi'i, Maliki, Hanbali)</option><option value="h">Hanafi</option></select></label>
+<div class="small" id="ogmsg" aria-live="polite" style="color:#C2410C"></div>
 <button class="cta" id="ogo" style="margin-top:16px">Bismillah, let's begin</button>
 <button class="ghost" id="oskip" style="margin-top:8px;border:0">Skip for now</button>
 </div></div>
@@ -830,6 +846,19 @@ body{background:var(--bg)}
 .rm .cele i{display:none}
 html.hc{--mut:light-dark(#1E2642,#E3E7F5);--line:light-dark(#7A83A3,#6E79A6);--ink:light-dark(#000,#FFF);--card2:light-dark(#FFFFFF,#000)}
 .hc .card{border-color:var(--line)}
+.gpick{border:0;padding:0;margin:14px 0 0}.gpick legend{font-weight:700;font-size:14px;margin-bottom:6px;padding:0}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg2 label{position:relative}.seg2 input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg2 span{display:grid;place-items:center;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);font-weight:700}
+.seg2 input:checked+span{background:var(--lapis);border-color:var(--lapis);color:#fff}.seg2 input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.fri{background:linear-gradient(150deg,#141F50 0%,#233C96 60%,#7A5BA8 100%);color:#fff}.fri .small,.fri .frl span{color:#D9DEF2}.fri strong{font-family:"Reem Kufi",sans-serif;font-size:22px;color:#FFD892;font-weight:600}
+.frl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.frl li{line-height:1.45}.frl li b{display:block}.frl span{font-size:13.5px;color:var(--mut)}
+.fri .cgeo{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;margin-top:8px;display:inline-block}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sw{flex:none;width:52px;height:32px;border-radius:99px;border:0;background:var(--line);position:relative;cursor:pointer;padding:0}.sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+.sw[aria-checked=true]{background:#B4547A}.sw[aria-checked=true] i{left:23px}[dir=rtl] .sw i{left:auto;right:3px;transition:right .2s}[dir=rtl] .sw[aria-checked=true] i{right:23px}
+.haid.on{background:light-dark(#FBEFF4,#2A1830)}.qf{margin-top:12px;padding:12px;border-radius:14px;background:var(--card2)}
+.exc{display:inline-grid;place-items:center;min-width:70px;height:30px;padding:0 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:light-dark(#F6E3EB,#3A2040);color:light-dark(#8A2F55,#F3C3D6)}
+.item.ex{opacity:.75;cursor:default}
 .csearch{position:relative;display:block}.csearch label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 .cres{display:none;margin-top:6px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);max-height:300px;overflow:auto}
 .cres.open{display:block}.cres button{display:block;width:100%;text-align:start;padding:11px 14px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;border-top:1px solid var(--line)}
@@ -864,7 +893,7 @@ const T_=(s,...a)=>(tr1(s)||s).replace(/\{(\d)\}/g,(_,i)=>a[+i]??'');
 function i18nStart(){if(!D)return;i18nNode(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')i18nNode(m.target);else if(m.type==='attributes')i18nNode(m.target);else for(const x of m.addedNodes)i18nNode(x)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']})}
 async function setLang(l){if(!UIL.some(x=>x[0]===l))return;if(l==='en'){try{localStorage.removeItem('barakah_ui')}catch(e){}location.reload();return}
  try{const d=await buildLang(l);localStorage.setItem('barakah_ui',JSON.stringify({l,d,v:I18V}));location.reload()}catch(e){alertLang()}}
-const I18V=7;
+const I18V=8;
 async function buildLang(l){const [k,t,rel]=await Promise.all([fetch('i18n/keys.json').then(r=>r.json()),fetch('i18n/'+l+'.json').then(r=>r.json()),fetch('i18n/rel-'+l+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);if(!Array.isArray(k)||!Array.isArray(t)||k.length!==t.length)throw 0;const d={};k.forEach((x,i)=>{if(typeof x==='string'&&typeof t[i]==='string')d[x]=t[i]});if(rel&&typeof rel==='object'&&!Array.isArray(rel))for(const [a,b] of Object.entries(rel))if(typeof a==='string'&&typeof b==='string'&&!own(d,a))d[a]=b;return d}
 async function refreshLang(){if(!D||UI.v===I18V)return;try{const d=await buildLang(UI.l);localStorage.setItem('barakah_ui',JSON.stringify({l:UI.l,d,v:I18V}))}catch(e){}}
 function alertLang(){for(const id of ['uilmsg','olmsg']){const el=$(id);if(el)el.textContent='That language could not load. Check your connection and try again.'}}
@@ -1014,7 +1043,7 @@ const h=pool[dayN%pool.length];
 $('ht').textContent=h[2];$('hd').textContent='“'+HT(h[0])+'”';$('hs').textContent=HTX(h[0])?T_('The Prophet ﷺ')+', '+h[1]+' · '+T_('Translation: HadeethEnc.com'):'The Prophet ﷺ, '+h[1]+' (meaning translated)';
 $('hwa').href='https://wa.me/?text='+encodeURIComponent('Hadith of the day: “'+h[0]+'” ('+h[1]+'). Shared from Barakah Circle, a daily companion to get ready for Ramadan.');
 
-const count=d=>d&&d.done?Object.values(d.done).filter(Boolean).length+(d.chal?1:0):0;
+const count=d=>d&&d.ex?Math.max(5,d.done?Object.values(d.done).filter(Boolean).length:0):d&&d.done?Object.values(d.done).filter(Boolean).length+(d.chal?1:0):0;
 const total=items.length+1;
 const dayKeys=()=>Object.keys(db).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
 function streak(){let s=0,d=new Date(today0);if(count(db[key(d)])<5)d.setDate(d.getDate()-1);while(count(db[key(d)])>=5){s++;d.setDate(d.getDate()-1)}return s}
@@ -1036,8 +1065,9 @@ $('tleft').textContent=c>=tg?'Target reached. MashaAllah!':(tg-c).toLocaleString
 
 function week(){const L='SMTWTFS';let o='';for(let i=6;i>=0;i--){const d=new Date(today0);d.setDate(d.getDate()-i);const c=count(db[key(d)]),p=Math.round(c/total*100);o+=`<div><div class="d">${L[d.getDay()]}</div><div class="o${p>=55?' full':p>0?' part':''}${i===0?' now':''}" title="${p}%">${p?p:''}</div></div>`}$('week').innerHTML=o}
 
-function draw(){
-$('list').innerHTML=items.map(([id,l])=>`<button class="item${T.done[id]?' on':''}" data-id="${id}" aria-pressed="${!!T.done[id]}"><span class="box">${T.done[id]?'<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l3 3 7-7" stroke="#1A1406" stroke-width="2.5" fill="none"/></svg>':''}</span>${l}</button>`).join('');
+function haidFill(){if(!haidOn())return;const s=new Date(db.haid.start+'T12:00:00');if(!(s<=today0))return;for(let d=new Date(s),i=0;d<=today0&&i<60;d=addD(d,1),i++){day(key(d)).ex=true}}
+function draw(){try{haidFill()}catch(e){}
+const EX=exToday();$('list').innerHTML=items.map(([id,l])=>{const pr=['fajr','dhuhr','asr','maghrib','isha'].includes(id),lab=pr?pnm(id):l;if(EX&&pr)return `<button class="item ex" data-id="${id}" aria-disabled="true"><span class="box">–</span>${esc(lab)} · ${esc(T_('Excused'))}</button>`;return `<button class="item${T.done[id]?' on':''}" data-id="${id}" aria-pressed="${!!T.done[id]}"><span class="box">${T.done[id]?'<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l3 3 7-7" stroke="#1A1406" stroke-width="2.5" fill="none"/></svg>':''}</span>${esc(lab)}</button>`}).join('');
 const c=count(T),p=Math.round(c/total*100),s=streak();
 $('arc').setAttribute('stroke-dashoffset',264-264*p/100);$('pct').textContent=p+'%';
 $('streak').textContent=s;$('sl').textContent=s===1?'day':'days';$('dn').textContent=T.dhikr;dh();week();
@@ -1050,7 +1080,7 @@ $('wa').href='https://wa.me/?text='+encodeURIComponent(msg);$('copy').dataset.ms
 const g=db.guard||{};$('gdone').textContent=g.on?'Guard is on ✓':'I\'ve turned Guard on';$('gdone').classList.toggle('on',!!g.on);
 $('nsb').textContent=T.ns?'Scroll-free today ✓':'I stayed scroll-free today';
 $('ldone').textContent=g.lock?'Lock mode is on ✓':'Lock mode is on? Tap to confirm';
-prayerView();me();if(typeof reflect==='function')reflect();goodDeeds();adCard();if(!proOK()||$('v-reflect').hidden)midday();$('gave').textContent=T.done.sadaqah?'Sadaqah given today ✓':'I gave sadaqah today';$('gave').classList.toggle('on',!!T.done.sadaqah);try{celeCheck()}catch(e){}}
+prayerView();me();if(typeof reflect==='function')reflect();goodDeeds();adCard();if(!proOK()||$('v-reflect').hidden)midday();$('gave').textContent=T.done.sadaqah?'Sadaqah given today ✓':'I gave sadaqah today';$('gave').classList.toggle('on',!!T.done.sadaqah);try{celeCheck()}catch(e){}try{friUI();haidUI()}catch(e){}}
 
 
 // ===== Living sky =====
@@ -1061,7 +1091,7 @@ function skyNow(){const now=new Date();let s;const t=times(today0);
  // progress from the last prayer to the next one
  try{const n=nextP();if(t&&n){const ks=['fajr','dhuhr','asr','maghrib','isha'];let prev=null,pk=null;for(const k of ks)if(t[k]<=now){prev=t[k];pk=k}
   if(!prev){const y=times(addD(today0,-1));if(y){prev=y.isha;pk='isha'}}
-  if(prev){const f=Math.max(0,Math.min(1,(now-prev)/(n[1]-prev)));$('nxfill').style.width=(f*100).toFixed(1)+'%';$('nxfrom').textContent=T_('Since {0} at {1}',T_(PN[pk]),fmtT(prev))}}else{$('nxfill').style.width='0';$('nxfrom').textContent=''}}catch(e){}}
+  if(prev){const f=Math.max(0,Math.min(1,(now-prev)/(n[1]-prev)));$('nxfill').style.width=(f*100).toFixed(1)+'%';$('nxfrom').textContent=T_('Since {0} at {1}',pnm(pk,prev),fmtT(prev))}}else{$('nxfill').style.width='0';$('nxfrom').textContent=''}}catch(e){}}
 function moonDraw(){try{if(!window.Astronomy)return;const ph=Astronomy.MoonPhase(new Date()),r=78,c=100,k=Math.cos(ph*Math.PI/180),w=ph<180,rx=(Math.abs(k)*r).toFixed(1),g=k<0;
  const d=`M${c} ${c-r}A${r} ${r} 0 0 ${w?1:0} ${c} ${c+r}A${rx} ${r} 0 0 ${w?(g?1:0):(g?0:1)} ${c} ${c-r}Z`;$('moonlit').setAttribute('d',d)}catch(e){}}
 (function(){let s=7,o='';const rnd=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<46;i++){const x=(rnd()*400).toFixed(1),y=(rnd()*170).toFixed(1),r=(rnd()*1.1+.35).toFixed(2);o+=`<circle cx="${x}" cy="${y}" r="${r}" opacity="${(rnd()*.6+.35).toFixed(2)}"/>`}$('stars').innerHTML=o})();
@@ -1071,16 +1101,37 @@ function celebrate(){const c=document.createElement('div');c.className='cele';c.
  c.innerHTML=sp+`<div class="msg"><b>${esc(T_('MashaAllah'))}</b>${esc(T_('All five prayers today. May Allah accept them.'))}</div>`;document.body.append(c);vib(30);setTimeout(()=>c.remove(),3000)}
 function celeCheck(){const v=['fajr','dhuhr','asr','maghrib','isha'].every(k=>T.done&&T.done[k]);if(all5===false&&v)celebrate();all5=v}
 
+
+// ===== Friday, brother/sister, period mode =====
+const isFri=d=>d.getDay()===5;
+const gen=()=>prof().g==='m'||prof().g==='f'?prof().g:'';
+function pnm(k,d){if(k==='dhuhr'&&isFri(d||today0)){const g=gen();return g==='m'?T_("Jumu'ah"):g==='f'?T_('Dhuhr'):T_("Dhuhr / Jumu'ah")}return T_(PN[k])}
+const haidOn=()=>gen()==='f'&&!!(db.haid&&db.haid.on);
+function exToday(){return haidOn()}
+function ramExcused(){// excused days in the most recent Ramadan that has started
+ let n=0,yr=null;for(let i=0;i<400;i++){const d=addD(today0,-i),h=hijri(d);if(h.m===9){if(yr===null)yr=h.y;if(h.y===yr&&db[key(d)]&&db[key(d)].ex)n++}else if(yr!==null&&h.m<9&&h.y===yr)break}return{n,yr}}
+function haidUI(){const f=gen()==='f';$('haidcard').hidden=!f;if(!f)return;const on=haidOn();$('haidsw').setAttribute('aria-checked',String(on));$('haidcard').classList.toggle('on',on);$('haidinfo').hidden=!on&&!$('haidcard').dataset.open;
+ $('haidsub').textContent=on?T_('Excused from prayer since {0}. Private to this phone.',new Date(db.haid.start+'T12:00:00').toLocaleDateString(LC,{weekday:'short',day:'numeric',month:'short'})):T_('Private to this phone. Turn on when your period starts.');
+ const R=ramExcused(),left=Math.max(0,R.n-(+((db.qf||{})[R.yr])||0));$('qfbox').hidden=!R.n;if(R.n)$('qfn').textContent=T_('Fasts to make up from Ramadan {0}: {1}',R.yr,left)}
+$('haidsw').addEventListener('click',()=>{if(gen()!=='f')return;const on=!haidOn();db.haid=on?{on:true,start:tk}:{on:false};if(on){T.ex=true}else{delete T.ex}save();vib(15);draw();try{ntSchedule()}catch(e){}});
+$('haidcard').addEventListener('click',e=>{if(e.target.closest('.sw,button'))return;$('haidcard').dataset.open=$('haidcard').dataset.open?'':'1';haidUI()});
+$('qfplus').addEventListener('click',()=>{const R=ramExcused();if(!R.n)return;db.qf=db.qf||{};const v=(+db.qf[R.yr]||0);if(v<R.n){db.qf[R.yr]=v+1;save();haidUI()}});
+$('qfminus').addEventListener('click',()=>{const R=ramExcused();db.qf=db.qf||{};const v=(+db.qf[R.yr]||0);if(v>0){db.qf[R.yr]=v-1;save();haidUI()}});
+$('gask').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const p=prof();p.g=b.dataset.g;save();draw()});
+function friUI(){$('gask').hidden=!!gen()||!prof().ob;const on=isFri(today0);$('fricard').hidden=!on;if(!on)return;const g=gen();
+ $('frisub').textContent=g==='f'?T_('Jumu\'ah prayer is not required for women. You may attend it, or pray Dhuhr as usual.'):g==='m'?T_('Today Jumu\'ah replaces Dhuhr. Check your mosque for the khutbah time.'):T_('On Friday, men pray Jumu\'ah in place of Dhuhr. For women it is optional.');
+ for(const li of $('fricard').querySelectorAll('.frm'))li.hidden=g==='f'}
+$('frikahf').addEventListener('click',async()=>{location.hash='#quran';await loadQ();openS(17)});
 const PN={fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'};
 function nextP(){const t=times(today0);if(!t)return null;const n=new Date();for(const k of['fajr','dhuhr','asr','maghrib','isha'])if(t[k]>n)return[k,t[k]];const tm=new Date(today0);tm.setDate(tm.getDate()+1);const t2=times(tm);return t2?['fajr',t2.fajr]:null}
 function tick(){try{skyNow()}catch(e){}const l=loc(),n=nextP();if(!l||!n){$('nxn').textContent='Set your city';$('nxc').textContent=T_('Tap to set up prayer times');$('nxt').textContent='';$('nxcity').textContent='';$('nextc').href='#me';return}
 $('nextc').href='#prayer';const ms=n[1]-new Date(),hh=Math.floor(ms/36e5),mm=Math.floor(ms%36e5/6e4);
-$('nxn').textContent=PN[n[0]];$('nxc').textContent=hh?T_('in {0}h {1}m',hh,mm):T_('in {0}m',mm);$('nxt').textContent=fmtT(n[1]);$('nxcity').textContent=l.name;
+$('nxn').textContent=pnm(n[0],n[1]);$('nxc').textContent=hh?T_('in {0}h {1}m',hh,mm):T_('in {0}m',mm);$('nxt').textContent=fmtT(n[1]);$('nxcity').textContent=l.name;
 document.querySelectorAll('#ptimes .prow').forEach(r=>r.classList.toggle('nx',r.dataset.k===n[0]&&n[1].getDate()===now.getDate()))}
 function prayerView(){const l=loc(),t=times(today0);
 if(!l||!t){$('pcity').textContent='No city set';$('pmeth').textContent='Choose your city in Me to see prayer times';$('ptimes').innerHTML='<a class="cta" href="#me" style="display:grid;place-items:center;text-decoration:none">Set my city</a>';$('pthird').textContent='';$('qdeg').textContent='–';$('qtext').textContent='Set your city to see the Qibla direction.';$('rtab').innerHTML='';return}
 const p=prof();$('pcity').textContent=l.name;$('pmeth').textContent=T_((METHODS.find(m=>m[0]===p.method)||METHODS[0])[1])+' · '+T_('Asr')+' '+T_(p.madhab==='h'?'Hanafi':'Standard');
-$('ptimes').innerHTML=['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(k=>`<div class="prow" data-k="${k}"><span class="nm">${PN[k]}</span><span class="tm num">${fmtT(t[k])}</span>${k==='sunrise'?'<span style="width:34px"></span>':`<button class="ck${T.done[k]?' on':''}" data-pk="${k}" aria-label="Mark ${PN[k]} as prayed" aria-pressed="${!!T.done[k]}">${T.done[k]?'<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l3 3 7-7" stroke="#1A1406" stroke-width="2.5" fill="none"/></svg>':''}</button>`}</div>`).join('');
+$('ptimes').innerHTML=['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(k=>`<div class="prow" data-k="${k}"><span class="nm">${esc(pnm(k))}</span><span class="tm num">${fmtT(t[k])}</span>${k==='sunrise'?'<span style="width:34px"></span>':exToday()?`<span class="exc">${esc(T_('Excused'))}</span>`:`<button class="ck${T.done[k]?' on':''}" data-pk="${k}" aria-label="${esc(T_('Mark {0} as prayed',pnm(k)))}" aria-pressed="${!!T.done[k]}">${T.done[k]?'<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l3 3 7-7" stroke="#1A1406" stroke-width="2.5" fill="none"/></svg>':''}</button>`}</div>`).join('');
 try{const s=new window.adhan.SunnahTimes(t);$('pthird').textContent=(t.polar?T_('The sun does not rise or set here today, so these times follow latitude {0}°, the nearest place where it does. Check with your local mosque.',t.polar)+' ':'')+T_('Last third of the night begins at {0}, a blessed time for tahajjud and dua.',fmtT(s.lastThirdOfTheNight))}catch(e){$('pthird').textContent=t.polar?T_('The sun does not rise or set here today, so these times follow latitude {0}°, the nearest place where it does. Check with your local mosque.',t.polar):''}
 const q=window.adhan.Qibla(new window.adhan.Coordinates(l.lat,l.lon));$('needle').setAttribute('transform','rotate('+q.toFixed(1)+' 110 110)');$('qdeg').textContent=Math.round(q)+'°';
 $('qtext').textContent='From '+l.name+', face '+Math.round(q)+'° clockwise from North. Point the N of a phone compass north, then turn to the gold arrow.';
@@ -1132,11 +1183,11 @@ let OPICK=null,FPICK=null;
 citySearchUI('oc',o=>{OPICK=o;if(o.c)$('omad').value=HANAFI.has(o.c)?'h':'s'});
 citySearchUI('fc',o=>{FPICK=o;$('fcustom').hidden=true;if(o.c){$('fmeth').value=suggestMeth(o.c);$('fmad').value=HANAFI.has(o.c)?'h':'s'}});
 $('fcman').addEventListener('click',()=>{$('fcustom').hidden=!$('fcustom').hidden;if(!$('fcustom').hidden){FPICK=null;$('fcsel').textContent=''}});
-function fillForm(){const p=prof();$('fname').value=p.name||'';FPICK=null;$('fcsel').textContent=p.lat!==undefined?'✓ '+cityLabel({n:p.city||T_('Your location'),a:p.region||'',c:p.cc||''}):'';$('fcustom').hidden=true;$('flat').value=p.lat!==undefined?p.lat:'';$('flon').value=p.lon!==undefined?p.lon:'';$('fmeth').value=METHODS.some(m=>m[0]===p.method)?p.method:(p.cc?suggestMeth(p.cc):'MuslimWorldLeague');$('fmad').value=p.madhab==='h'?'h':'s'}
+function fillForm(){const p=prof();$('fname').value=p.name||'';FPICK=null;$('fcsel').textContent=p.lat!==undefined?'✓ '+cityLabel({n:p.city||T_('Your location'),a:p.region||'',c:p.cc||''}):'';$('fcustom').hidden=true;$('flat').value=p.lat!==undefined?p.lat:'';$('flon').value=p.lon!==undefined?p.lon:'';$('fmeth').value=METHODS.some(m=>m[0]===p.method)?p.method:(p.cc?suggestMeth(p.cc):'MuslimWorldLeague');$('fmad').value=p.madhab==='h'?'h':'s';for(const r of document.querySelectorAll('input[name=fg]'))r.checked=r.value===p.g}
 $('pform').addEventListener('submit',e=>{e.preventDefault();const p=prof();p.name=$('fname').value.trim().slice(0,40);const v=!$('fcustom').hidden?'custom':'';
 if(v==='custom'){const la=parseFloat($('flat').value),lo=parseFloat($('flon').value);if(!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180){$('fmsg').textContent='Enter a latitude between -90 and 90 and a longitude between -180 and 180.';return}p.lat=la;p.lon=lo;p.city='Your location';delete p.cc;p.region='';try{p.tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}}
 else if(FPICK){applyCity(p,FPICK)}
-p.method=$('fmeth').value;p.madhab=$('fmad').value==='h'?'h':'s';p.ob=1;save();if(hmeth()==='local'){HC.clear();refreshHijri()}draw();route();$('fmsg').textContent='Saved. Your prayer times are updated.'});
+p.method=$('fmeth').value;p.madhab=$('fmad').value==='h'?'h':'s';{const gs=document.querySelector('input[name=fg]:checked');if(gs)p.g=gs.value;if(p.g!=='f'&&db.haid)db.haid={on:false}}p.ob=1;save();if(hmeth()==='local'){HC.clear();refreshHijri()}draw();route();$('fmsg').textContent='Saved. Your prayer times are updated.'});
 
 let Q=null,P=null,cur=-1;
 const ar=n=>n.toLocaleString('ar-EG');
@@ -1658,7 +1709,7 @@ document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===v||(v==='adhkar
 addEventListener('hashchange',route);
 
 const vib=n=>{if(!ST().hap)return;if(NATIVE){try{const H=CP('Haptics');if(H){H.impact({style:n>15?'MEDIUM':'LIGHT'});return}}catch(e){}}try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;T.done[b.dataset.id]=!T.done[b.dataset.id];vib(10);save();draw()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;if(exToday()&&['fajr','dhuhr','asr','maghrib','isha'].includes(b.dataset.id))return;T.done[b.dataset.id]=!T.done[b.dataset.id];vib(10);save();draw()});
 $('ptimes').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;T.done[b.dataset.pk]=!T.done[b.dataset.pk];vib(10);save();draw()});
 $('tap').addEventListener('click',()=>{T.dhikr=(T.dhikr||0)+1;T.tc=(T.tc||0)+1;vib(T.tc===tgt()?80:12);save();draw()});
 $('tphr').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const v=b.dataset.p;if(v==='add'){$('phf').hidden=!$('phf').hidden;if(!$('phf').hidden)$('phi').focus();return}if(v==='del'){const i=(db.tp|0)-phrases.length;if(i>=0){phc().splice(i,1);db.tp=0;T.tc=0;save();draw()}return}db.tp=+v;T.tc=0;save();draw()});
@@ -1695,14 +1746,14 @@ $('bk').addEventListener('click',async()=>{const code='BC1:'+btoa(unescape(encod
 function clean(o){const out={};if(!o||typeof o!=='object'||Array.isArray(o))return null;
 const num=(v,mx)=>{v=+v;return isFinite(v)?Math.max(0,Math.min(mx,Math.floor(v))):0};
 for(const k of Object.keys(o)){const v=o[k];
-if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==='object'){const d={done:{},dhikr:num(v.dhikr,1e6),chal:!!v.chal,qp:num(v.qp,604),tc:num(v.tc,1e6),niyr:!!v.niyr,ns:!!v.ns};if(v.adh&&typeof v.adh==='object'){d.adh={};for(const w of['m','e'])if(v.adh[w]&&typeof v.adh[w]==='object'){d.adh[w]={};for(const i of Object.keys(v.adh[w]).slice(0,40)){const n=+i;if(Number.isInteger(n)&&n>=0&&n<40)d.adh[w][n]=num(v.adh[w][i],100)}}}if(v.hc&&typeof v.hc==='object'){d.hc={};for(const id of Object.keys(v.hc).slice(0,30))if(/^c[a-z0-9]{1,12}$/.test(id)&&v.hc[id])d.hc[id]=true}if(v.bal&&typeof v.bal==='object'){d.bal={};for(const a of ['health','family','work','money','rest','friends']){const n=+v.bal[a];if(Number.isInteger(n)&&n>=1&&n<=5)d.bal[a]=n}}if(typeof v.balr==='string')d.balr=v.balr.slice(0,2000);if(v.tzl&&typeof v.tzl==='object'){d.tzl={};for(const id of Object.keys(v.tzl))if(/^[nvh]\d{1,3}$/.test(id)&&v.tzl[id])d.tzl[id]=true}const S=(x,n)=>typeof x==='string'?x.slice(0,n):'';if(v.ref&&typeof v.ref==='object'){d.ref={a:S(v.ref.a,1000),b:S(v.ref.b,1000),c:S(v.ref.c,1000)};if(typeof v.ref.on==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.ref.on))d.ref.on=v.ref.on}for(const it of items)if(v.done&&v.done[it[0]])d.done[it[0]]=true;out[k]=d}
+if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==='object'){const d={done:{},dhikr:num(v.dhikr,1e6),chal:!!v.chal,qp:num(v.qp,604),tc:num(v.tc,1e6),niyr:!!v.niyr,ns:!!v.ns};if(v.ex===true)d.ex=true;if(v.adh&&typeof v.adh==='object'){d.adh={};for(const w of['m','e'])if(v.adh[w]&&typeof v.adh[w]==='object'){d.adh[w]={};for(const i of Object.keys(v.adh[w]).slice(0,40)){const n=+i;if(Number.isInteger(n)&&n>=0&&n<40)d.adh[w][n]=num(v.adh[w][i],100)}}}if(v.hc&&typeof v.hc==='object'){d.hc={};for(const id of Object.keys(v.hc).slice(0,30))if(/^c[a-z0-9]{1,12}$/.test(id)&&v.hc[id])d.hc[id]=true}if(v.bal&&typeof v.bal==='object'){d.bal={};for(const a of ['health','family','work','money','rest','friends']){const n=+v.bal[a];if(Number.isInteger(n)&&n>=1&&n<=5)d.bal[a]=n}}if(typeof v.balr==='string')d.balr=v.balr.slice(0,2000);if(v.tzl&&typeof v.tzl==='object'){d.tzl={};for(const id of Object.keys(v.tzl))if(/^[nvh]\d{1,3}$/.test(id)&&v.tzl[id])d.tzl[id]=true}const S=(x,n)=>typeof x==='string'?x.slice(0,n):'';if(v.ref&&typeof v.ref==='object'){d.ref={a:S(v.ref.a,1000),b:S(v.ref.b,1000),c:S(v.ref.c,1000)};if(typeof v.ref.on==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.ref.on))d.ref.on=v.ref.on}for(const it of items)if(v.done&&v.done[it[0]])d.done[it[0]]=true;out[k]=d}
 else if(k==='guard'&&v&&typeof v==='object')out.guard={on:!!v.on,lock:!!v.lock};
 else if(k==='qr'&&v&&typeof v==='object'){const q={done:{},bm:null,tr:v.tr?1:0};if(v.done&&typeof v.done==='object')for(const i of Object.keys(v.done)){const n=+i;if(Number.isInteger(n)&&n>=0&&n<114)q.done[n]=1}if(Array.isArray(v.bm)&&Number.isInteger(v.bm[0])&&Number.isInteger(v.bm[1])&&v.bm[0]>=0&&v.bm[0]<114&&v.bm[1]>=0&&v.bm[1]<300)q.bm=[v.bm[0],v.bm[1]];out.qr=q}
 else if(k==='tp')out.tp=num(v,phrases.length+9);
 else if(k==='tzt'&&['p','a','h','n','b','j'].includes(v))out.tzt=v;
 else if(k==='qa'&&Array.isArray(v))out.qa=v.slice(0,20).filter(x=>x&&typeof x.q==='string'&&x.a&&typeof x.a==='object').map(x=>{const a=x.a,S=(s,n)=>typeof s==='string'?s.slice(0,n):'';return{q:x.q.slice(0,600),ts:num(x.ts,1e14),a:{answer:S(a.answer,2500),diff:S(a.diff,800),note:S(a.note,300),scholar:!!a.scholar,unsure:!!a.unsure,safety:!!a.safety,quran:(Array.isArray(a.quran)?a.quran:[]).slice(0,6).map(r=>({s:num(r&&r.s,114),a:num(r&&r.a,300)})),hadith:(Array.isArray(a.hadith)?a.hadith:[]).slice(0,4).filter(z=>z&&typeof z.t==='string').map(z=>({c:S(z.c,80),n:S(z.n,20),t:S(z.t,500)}))}}});
 else if(k==='ntf'&&v&&typeof v==='object')out.ntf={p:v.p===true,a:v.a===true,m:v.m===true,e:v.e===true};
-else if(k==='hadj'&&[-2,-1,0,1,2].includes(v))out.hadj=v;else if(k==='hm'&&['uq','calc','local','ma','pk'].includes(v))out.hm=v;else if(k==='hmSet'&&v===true)out.hmSet=true;
+else if(k==='hadj'&&[-2,-1,0,1,2].includes(v))out.hadj=v;else if(k==='hm'&&['uq','calc','local','ma','pk'].includes(v))out.hm=v;else if(k==='hmSet'&&v===true)out.hmSet=true;else if(k==='haid'&&v&&typeof v==='object'){out.haid=v.on===true&&/^\d{4}-\d{2}-\d{2}$/.test(v.start)?{on:true,start:v.start}:{on:false}}else if(k==='qf'&&v&&typeof v==='object'&&!Array.isArray(v)){const q={};for(const [a,b] of Object.entries(v))if(/^\d{4}$/.test(a)&&Number.isInteger(b)&&b>=0&&b<=30)q[a]=b;out.qf=q}
 else if(k==='set'&&v&&typeof v==='object'&&!Array.isArray(v)){const s={};if([0.9,1,1.15,1.3].includes(v.fs))s.fs=v.fs;if(typeof v.ar==='number'&&v.ar>=0.8&&v.ar<=1.8)s.ar=Math.round(v.ar*10)/10;for(const b of ['hc','bold','easy','ul','rm','hap','follow'])if(typeof v[b]==='boolean')s[b]=v[b];if(['auto','light','dark'].includes(v.th))s.th=v.th;if(v.clk===12||v.clk===24)s.clk=v.clk;if(['today','prayer','quran','reflect','events'].includes(v.start))s.start=v.start;if(['auto','middleofthenight','seventhofthenight','twilightangle'].includes(v.hlr))s.hlr=v.hlr;if(v.adj&&typeof v.adj==='object'){s.adj={};for(const p of ['fajr','sunrise','dhuhr','asr','maghrib','isha']){const n=v.adj[p];s.adj[p]=Number.isInteger(n)&&n>=-30&&n<=30?n:0}}out.set=s}
 else if(k==='qtr'&&typeof v==='string'&&Object.prototype.hasOwnProperty.call(TRM,v))out.qtr=v;
 else if(k==='hcust'&&Array.isArray(v))out.hcust=v.filter(c=>c&&/^c[a-z0-9]{1,12}$/.test(c.id)&&typeof c.n==='string').slice(0,15).map(c=>({id:c.id,n:c.n.slice(0,40)}));
@@ -1720,7 +1771,7 @@ else if(k==='todo'&&Array.isArray(v))out.todo=v.filter(x=>x&&typeof x.t==='strin
 else if(k==='tad'&&Array.isArray(v))out.tad=v.filter(x=>x&&Number.isInteger(x.s)&&x.s>=0&&x.s<114&&Number.isInteger(x.a)&&x.a>=0&&x.a<300&&typeof x.t==='string').slice(0,2000).map(x=>({s:x.s,a:x.a,t:x.t.slice(0,2000),ts:isFinite(+x.ts)?+x.ts:Date.now()}));
 else if(k==='tt'&&Number.isInteger(+v)&&+v>=1&&+v<=100000)out.tt=+v;
 else if(k==='phc'&&Array.isArray(v))out.phc=v.filter(x=>typeof x==='string').slice(0,10).map(x=>x.slice(0,60));
-else if(k==='prof'&&v&&typeof v==='object'){const p={};if(typeof v.name==='string')p.name=v.name.slice(0,40);if(typeof v.city==='string')p.city=v.city.slice(0,40);const la=+v.lat,lo=+v.lon;if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){p.lat=la;p.lon=lo}if(METHODS.some(m=>m[0]===v.method))p.method=v.method;p.madhab=v.madhab==='h'?'h':'s';if(typeof v.tz==='string'&&/^[A-Za-z_]+(\/[A-Za-z0-9_+\-]+){0,2}$/.test(v.tz))p.tz=v.tz.slice(0,40);if(typeof v.cc==='string'&&/^[A-Z]{2}$/.test(v.cc))p.cc=v.cc;if(typeof v.region==='string')p.region=v.region.slice(0,60);p.ob=1;out.prof=p}}
+else if(k==='prof'&&v&&typeof v==='object'){const p={};if(typeof v.name==='string')p.name=v.name.slice(0,40);if(typeof v.city==='string')p.city=v.city.slice(0,40);const la=+v.lat,lo=+v.lon;if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){p.lat=la;p.lon=lo}if(METHODS.some(m=>m[0]===v.method))p.method=v.method;p.madhab=v.madhab==='h'?'h':'s';if(typeof v.tz==='string'&&/^[A-Za-z_]+(\/[A-Za-z0-9_+\-]+){0,2}$/.test(v.tz))p.tz=v.tz.slice(0,40);if(typeof v.cc==='string'&&/^[A-Z]{2}$/.test(v.cc))p.cc=v.cc;if(typeof v.region==='string')p.region=v.region.slice(0,60);if(v.g==='m'||v.g==='f')p.g=v.g;p.ob=1;out.prof=p}}
 return out}
 $('rs').addEventListener('click',()=>{const s=$('rin').value.trim();if(!s.startsWith('BC1:')||s.length>3e6){$('bmsg').textContent='That doesn\'t look like a Barakah Circle backup code.';return}
 try{const o=clean(JSON.parse(decodeURIComponent(escape(atob(s.slice(4))))));if(!o)throw 0;db=o;save();location.hash='#today';location.reload()}catch(e){$('bmsg').textContent='That code couldn\'t be read. Check you copied all of it.'}});
@@ -1734,7 +1785,7 @@ try{const any=f.p||f.a||f.m||f.e;if(any){let ps=await LN.checkPermissions();if(p
 const pend=await LN.getPending();if(pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});if(!any){msg('');return}
 const out=[],now=Date.now(),L0=loc(),city=L0?L0.name:'';let id=1;
 for(let i=0;i<7;i++){const d=new Date(today0);d.setDate(d.getDate()+i);const t=times(d);
- if(t){if(f.p)for(const [k,n] of [['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']]){const at=t[k];if(at&&+at>now+5e3)out.push({id:id++,title:T_('Time for {0}',T_(n)),body:(city?city+' · ':'')+fmtT(at),schedule:{at,allowWhileIdle:true},extra:{route:'prayer'}})}
+ if(t){if(f.p&&!haidOn())for(const [k,n] of [['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']]){const at=t[k];if(at&&+at>now+5e3)out.push({id:id++,title:T_('Time for {0}',pnm(k,d)),body:(city?city+' · ':'')+fmtT(at),schedule:{at,allowWhileIdle:true},extra:{route:'prayer'}})}
  if(f.a){for(const [k,n] of [['fajr','Morning adhkar'],['asr','Evening adhkar']]){const at=t[k]&&new Date(+t[k]+20*6e4);if(at&&+at>now+5e3)out.push({id:id++,title:T_(n),body:T_('A few minutes of remembrance to protect your day.'),schedule:{at,allowWhileIdle:true},extra:{route:'adhkar'}})}}}
  if(f.e){for(const x of upcoming(addD(d,1),1)){if(!x.e.major&&!['white','tashreeq','shawwal'].includes(x.e.id))continue;const at=new Date(d);at.setHours(18,0,0,0);if(+at>now+5e3)out.push({id:id++,title:(x.e.id==='white'?T_('White days begin tomorrow'):T_('Tomorrow: {0}',T_(x.e.n))),body:HT(x.e.a),schedule:{at,allowWhileIdle:true},extra:{route:'events'}})}}
  if(f.m){const at=new Date(d);at.setHours(12,30,0,0);if(+at>now+5e3)out.push({id:id++,title:T_('Midday check-in'),body:T_('Take a moment to update your habits and renew your intention.'),schedule:{at,allowWhileIdle:true},extra:{route:'reflect'}})}}
@@ -1761,7 +1812,7 @@ langPicker($('uilang'));langPicker($('olang'));
 for(const id of ['jhd','evhd']){const el=$(id);if(el)el.innerHTML=[0,1,2,3,4,5,6].map(i=>'<span>'+esc(new Date(2024,0,1+i).toLocaleDateString(LC,{weekday:'narrow'}))+'</span>').join('')}
 const ob=$('ob');
 if(!prof().ob)ob.classList.add('open');
-$('ogo').addEventListener('click',()=>{const p=prof();p.name=$('oname').value.trim().slice(0,40);if(OPICK)applyCity(p,OPICK);p.method=OPICK&&OPICK.c?suggestMeth(OPICK.c):(p.method||'MuslimWorldLeague');p.madhab=$('omad').value==='h'?'h':'s';p.ob=1;save();ob.classList.remove('open');HC.clear();refreshHijri();draw();route()});
+$('ogo').addEventListener('click',()=>{const gs=document.querySelector('input[name=og]:checked');if(!gs){$('ogmsg').textContent=T_('Please choose brother or sister.');return}const p=prof();p.g=gs.value;p.name=$('oname').value.trim().slice(0,40);if(OPICK)applyCity(p,OPICK);p.method=OPICK&&OPICK.c?suggestMeth(OPICK.c):(p.method||'MuslimWorldLeague');p.madhab=$('omad').value==='h'?'h':'s';p.ob=1;save();ob.classList.remove('open');HC.clear();refreshHijri();draw();route()});
 $('oskip').addEventListener('click',()=>{prof().ob=1;save();ob.classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){dlg.classList.remove('open')}});
 
