@@ -1,6 +1,6 @@
 // Barakah Circle offline service worker.
 // The app shell is saved on install; translations, audio and the recitation model are saved the first time they are used.
-const V = 'barakah-v1.5.1';
+const V = 'barakah-v1.6.0';
 const SHELL = ['./', 'index.html', 'adhan.js', 'astro.js', 'geo/index.json', 'amiri-quran.woff2', 'quran.json', 'english.json', 'fonts/fonts.css', 'i18n/keys.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
