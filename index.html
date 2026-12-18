@@ -694,6 +694,9 @@ textarea.inp{min-height:90px;padding:10px 14px;font-size:13px;resize:vertical}
 <label class="tog"><input type="checkbox" id="srm"> <span>Reduce motion<small>Turns off animations and smooth scrolling</small></span></label>
 <label class="tog"><input type="checkbox" id="shap"> <span>Vibration feedback<small>A light tap when you count dhikr or tick a deed</small></span></label></div>
 
+<div class="card" id="sprivcard" hidden><div class="head"><strong>Privacy for sisters</strong></div>
+<label class="tog"><input type="checkbox" id="spd"> <span>Keep period mode discreet<small>Hides it from Today and removes the "Excused" labels, so your prayer list looks normal to anyone glancing at your phone. Switch it on or off here.</small></span></label>
+<div id="sphome"></div></div>
 <div class="card"><div class="head"><strong>Appearance</strong></div>
 <div class="small" style="margin-top:8px;font-weight:700">Theme</div>
 <div class="chips" id="sth" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-v="auto">Automatic</button><button type="button" role="radio" data-v="light">Light</button><button type="button" role="radio" data-v="dark">Dark</button></div>
@@ -858,7 +861,7 @@ html.hc{--mut:light-dark(#1E2642,#E3E7F5);--line:light-dark(#7A83A3,#6E79A6);--i
 .sw[aria-checked=true]{background:#B4547A}.sw[aria-checked=true] i{left:23px}[dir=rtl] .sw i{left:auto;right:3px;transition:right .2s}[dir=rtl] .sw[aria-checked=true] i{right:23px}
 .haid.on{background:light-dark(#FBEFF4,#2A1830)}.qf{margin-top:12px;padding:12px;border-radius:14px;background:var(--card2)}
 .exc{display:inline-grid;place-items:center;min-width:70px;height:30px;padding:0 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:light-dark(#F6E3EB,#3A2040);color:light-dark(#8A2F55,#F3C3D6)}
-.item.ex{opacity:.75;cursor:default}
+.item.ex{opacity:.75;cursor:default}.item.dz{opacity:1}.haid.inset{box-shadow:none;padding:12px 0 0;background:none;border-top:1px solid var(--line);border-radius:0;margin-top:12px}
 .csearch{position:relative;display:block}.csearch label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 .cres{display:none;margin-top:6px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);max-height:300px;overflow:auto}
 .cres.open{display:block}.cres button{display:block;width:100%;text-align:start;padding:11px 14px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;border-top:1px solid var(--line)}
@@ -893,7 +896,7 @@ const T_=(s,...a)=>(tr1(s)||s).replace(/\{(\d)\}/g,(_,i)=>a[+i]??'');
 function i18nStart(){if(!D)return;i18nNode(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')i18nNode(m.target);else if(m.type==='attributes')i18nNode(m.target);else for(const x of m.addedNodes)i18nNode(x)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']})}
 async function setLang(l){if(!UIL.some(x=>x[0]===l))return;if(l==='en'){try{localStorage.removeItem('barakah_ui')}catch(e){}location.reload();return}
  try{const d=await buildLang(l);localStorage.setItem('barakah_ui',JSON.stringify({l,d,v:I18V}));location.reload()}catch(e){alertLang()}}
-const I18V=8;
+const I18V=9;
 async function buildLang(l){const [k,t,rel]=await Promise.all([fetch('i18n/keys.json').then(r=>r.json()),fetch('i18n/'+l+'.json').then(r=>r.json()),fetch('i18n/rel-'+l+'.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);if(!Array.isArray(k)||!Array.isArray(t)||k.length!==t.length)throw 0;const d={};k.forEach((x,i)=>{if(typeof x==='string'&&typeof t[i]==='string')d[x]=t[i]});if(rel&&typeof rel==='object'&&!Array.isArray(rel))for(const [a,b] of Object.entries(rel))if(typeof a==='string'&&typeof b==='string'&&!own(d,a))d[a]=b;return d}
 async function refreshLang(){if(!D||UI.v===I18V)return;try{const d=await buildLang(UI.l);localStorage.setItem('barakah_ui',JSON.stringify({l:UI.l,d,v:I18V}))}catch(e){}}
 function alertLang(){for(const id of ['uilmsg','olmsg']){const el=$(id);if(el)el.textContent='That language could not load. Check your connection and try again.'}}
@@ -1067,7 +1070,7 @@ function week(){const L='SMTWTFS';let o='';for(let i=6;i>=0;i--){const d=new Dat
 
 function haidFill(){if(!haidOn())return;const s=new Date(db.haid.start+'T12:00:00');if(!(s<=today0))return;for(let d=new Date(s),i=0;d<=today0&&i<60;d=addD(d,1),i++){day(key(d)).ex=true}}
 function draw(){try{haidFill()}catch(e){}
-const EX=exToday();$('list').innerHTML=items.map(([id,l])=>{const pr=['fajr','dhuhr','asr','maghrib','isha'].includes(id),lab=pr?pnm(id):l;if(EX&&pr)return `<button class="item ex" data-id="${id}" aria-disabled="true"><span class="box">–</span>${esc(lab)} · ${esc(T_('Excused'))}</button>`;return `<button class="item${T.done[id]?' on':''}" data-id="${id}" aria-pressed="${!!T.done[id]}"><span class="box">${T.done[id]?'<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l3 3 7-7" stroke="#1A1406" stroke-width="2.5" fill="none"/></svg>':''}</span>${esc(lab)}</button>`}).join('');
+const EX=exToday()&&!disc();$('list').innerHTML=items.map(([id,l])=>{const pr=['fajr','dhuhr','asr','maghrib','isha'].includes(id),lab=pr?pnm(id):l;if(EX&&pr)return disc()?`<button class="item ex dz" data-id="${id}" aria-disabled="true"><span class="box"></span>${esc(lab)}</button>`:`<button class="item ex" data-id="${id}" aria-disabled="true"><span class="box">–</span>${esc(lab)} · ${esc(T_('Excused'))}</button>`;return `<button class="item${T.done[id]?' on':''}" data-id="${id}" aria-pressed="${!!T.done[id]}"><span class="box">${T.done[id]?'<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l3 3 7-7" stroke="#1A1406" stroke-width="2.5" fill="none"/></svg>':''}</span>${esc(lab)}</button>`}).join('');
 const c=count(T),p=Math.round(c/total*100),s=streak();
 $('arc').setAttribute('stroke-dashoffset',264-264*p/100);$('pct').textContent=p+'%';
 $('streak').textContent=s;$('sl').textContent=s===1?'day':'days';$('dn').textContent=T.dhikr;dh();week();
@@ -1110,7 +1113,8 @@ const haidOn=()=>gen()==='f'&&!!(db.haid&&db.haid.on);
 function exToday(){return haidOn()}
 function ramExcused(){// excused days in the most recent Ramadan that has started
  let n=0,yr=null;for(let i=0;i<400;i++){const d=addD(today0,-i),h=hijri(d);if(h.m===9){if(yr===null)yr=h.y;if(h.y===yr&&db[key(d)]&&db[key(d)].ex)n++}else if(yr!==null&&h.m<9&&h.y===yr)break}return{n,yr}}
-function haidUI(){const f=gen()==='f';$('haidcard').hidden=!f;if(!f)return;const on=haidOn();$('haidsw').setAttribute('aria-checked',String(on));$('haidcard').classList.toggle('on',on);$('haidinfo').hidden=!on&&!$('haidcard').dataset.open;
+const disc=()=>gen()==='f'&&!!ST().pd;
+function haidUI(){const f=gen()==='f';$('sprivcard').hidden=!f;const hc=$('haidcard');if(disc()){if(hc.parentElement!==$('sphome'))$('sphome').append(hc);hc.classList.add('inset')}else if(hc.parentElement===$('sphome')){$('adcard').before(hc);hc.classList.remove('inset')}hc.hidden=!f;if(!f)return;const on=haidOn();$('haidsw').setAttribute('aria-checked',String(on));$('haidcard').classList.toggle('on',on);$('haidinfo').hidden=disc()?!$('haidcard').dataset.open:(!on&&!$('haidcard').dataset.open);
  $('haidsub').textContent=on?T_('Excused from prayer since {0}. Private to this phone.',new Date(db.haid.start+'T12:00:00').toLocaleDateString(LC,{weekday:'short',day:'numeric',month:'short'})):T_('Private to this phone. Turn on when your period starts.');
  const R=ramExcused(),left=Math.max(0,R.n-(+((db.qf||{})[R.yr])||0));$('qfbox').hidden=!R.n;if(R.n)$('qfn').textContent=T_('Fasts to make up from Ramadan {0}: {1}',R.yr,left)}
 $('haidsw').addEventListener('click',()=>{if(gen()!=='f')return;const on=!haidOn();db.haid=on?{on:true,start:tk}:{on:false};if(on){T.ex=true}else{delete T.ex}save();vib(15);draw();try{ntSchedule()}catch(e){}});
@@ -1131,7 +1135,7 @@ document.querySelectorAll('#ptimes .prow').forEach(r=>r.classList.toggle('nx',r.
 function prayerView(){const l=loc(),t=times(today0);
 if(!l||!t){$('pcity').textContent='No city set';$('pmeth').textContent='Choose your city in Me to see prayer times';$('ptimes').innerHTML='<a class="cta" href="#me" style="display:grid;place-items:center;text-decoration:none">Set my city</a>';$('pthird').textContent='';$('qdeg').textContent='–';$('qtext').textContent='Set your city to see the Qibla direction.';$('rtab').innerHTML='';return}
 const p=prof();$('pcity').textContent=l.name;$('pmeth').textContent=T_((METHODS.find(m=>m[0]===p.method)||METHODS[0])[1])+' · '+T_('Asr')+' '+T_(p.madhab==='h'?'Hanafi':'Standard');
-$('ptimes').innerHTML=['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(k=>`<div class="prow" data-k="${k}"><span class="nm">${esc(pnm(k))}</span><span class="tm num">${fmtT(t[k])}</span>${k==='sunrise'?'<span style="width:34px"></span>':exToday()?`<span class="exc">${esc(T_('Excused'))}</span>`:`<button class="ck${T.done[k]?' on':''}" data-pk="${k}" aria-label="${esc(T_('Mark {0} as prayed',pnm(k)))}" aria-pressed="${!!T.done[k]}">${T.done[k]?'<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l3 3 7-7" stroke="#1A1406" stroke-width="2.5" fill="none"/></svg>':''}</button>`}</div>`).join('');
+$('ptimes').innerHTML=['fajr','sunrise','dhuhr','asr','maghrib','isha'].map(k=>`<div class="prow" data-k="${k}"><span class="nm">${esc(pnm(k))}</span><span class="tm num">${fmtT(t[k])}</span>${k==='sunrise'?'<span style="width:34px"></span>':exToday()&&!disc()?`<span class="exc">${esc(T_('Excused'))}</span>`:`<button class="ck${T.done[k]?' on':''}" data-pk="${k}" aria-label="${esc(T_('Mark {0} as prayed',pnm(k)))}" aria-pressed="${!!T.done[k]}">${T.done[k]?'<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l3 3 7-7" stroke="#1A1406" stroke-width="2.5" fill="none"/></svg>':''}</button>`}</div>`).join('');
 try{const s=new window.adhan.SunnahTimes(t);$('pthird').textContent=(t.polar?T_('The sun does not rise or set here today, so these times follow latitude {0}°, the nearest place where it does. Check with your local mosque.',t.polar)+' ':'')+T_('Last third of the night begins at {0}, a blessed time for tahajjud and dua.',fmtT(s.lastThirdOfTheNight))}catch(e){$('pthird').textContent=t.polar?T_('The sun does not rise or set here today, so these times follow latitude {0}°, the nearest place where it does. Check with your local mosque.',t.polar):''}
 const q=window.adhan.Qibla(new window.adhan.Coordinates(l.lat,l.lon));$('needle').setAttribute('transform','rotate('+q.toFixed(1)+' 110 110)');$('qdeg').textContent=Math.round(q)+'°';
 $('qtext').textContent='From '+l.name+', face '+Math.round(q)+'° clockwise from North. Point the N of a phone compass north, then turn to the gold arrow.';
@@ -1670,7 +1674,7 @@ $('hmsel').addEventListener('change',e=>setHM(e.target.value));$('shm').addEvent
 $('hadj').addEventListener('click',e=>{const b=e.target.closest('[data-ha]');if(!b)return;const v=+b.dataset.ha;if(![-2,-1,0,1,2].includes(v))return;db.hadj=v;save();HC.clear();refreshHijri();events();if(typeof ntSchedule==='function')ntSchedule(false)});
 
 // ===== Settings =====
-function ST(){const D0={fs:1,ar:1,hc:false,bold:false,easy:false,ul:false,rm:false,hap:true,th:'auto',clk:24,start:'today',hlr:'auto',adj:{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0},follow:true};const s=db&&db.set&&typeof db.set==='object'?db.set:{};return{...D0,...s,adj:{...D0.adj,...(s.adj&&typeof s.adj==='object'?s.adj:{})}}}
+function ST(){const D0={fs:1,ar:1,hc:false,bold:false,easy:false,ul:false,rm:false,hap:true,th:'auto',clk:24,start:'today',hlr:'auto',adj:{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0},follow:true,pd:false};const s=db&&db.set&&typeof db.set==='object'?db.set:{};return{...D0,...s,adj:{...D0.adj,...(s.adj&&typeof s.adj==='object'?s.adj:{})}}}
 const SDEF={fs:1,ar:1,hc:false,bold:false,easy:false,ul:false,rm:false,hap:true,th:'auto',clk:24,start:'today',hlr:'auto',adj:{fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0},follow:true};
 
 function setS(k,v){const s=ST();s[k]=v;db.set=s;save();applySet();settings()}
@@ -1678,10 +1682,10 @@ function applySet(){const s=ST(),r=document.documentElement;if(s.th==='auto')r.r
  r.style.zoom=s.fs===1?'':String(s.fs);r.style.setProperty('--arfs',String(s.ar));
  for(const [c,on] of [['hc',s.hc],['bold',s.bold],['easy',s.easy],['ul',s.ul],['rm',s.rm]])r.classList.toggle(c,!!on)}
 const PADJ=[['fajr','Fajr'],['sunrise','Sunrise'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']];
-function settings(){const s=ST();try{$('shm').value=hmeth()}catch(e){}const sel=(id,v)=>document.querySelectorAll('#'+id+' [data-v]').forEach(b=>{const on=String(b.dataset.v)===String(v);b.setAttribute('aria-checked',on);b.classList.toggle('on',on)});
+function settings(){const s=ST();try{haidUI()}catch(e){}try{$('shm').value=hmeth()}catch(e){}const sel=(id,v)=>document.querySelectorAll('#'+id+' [data-v]').forEach(b=>{const on=String(b.dataset.v)===String(v);b.setAttribute('aria-checked',on);b.classList.toggle('on',on)});
  sel('sfs',s.fs);sel('sth',s.th);sel('sclk',s.clk);sel('srec',db.arec==='hudhaifi'?'hudhaifi':'ayyoub');sel('sspd',db.aspd||1);
  $('sar').value=s.ar;$('sarv').textContent=Math.round(s.ar*100)+'%';
- for(const [id,k] of [['shc','hc'],['sbold','bold'],['seasy','easy'],['sul','ul'],['srm','rm'],['shap','hap'],['sfollow','follow']])$(id).checked=!!s[k];
+ for(const [id,k] of [['shc','hc'],['sbold','bold'],['seasy','easy'],['sul','ul'],['srm','rm'],['shap','hap'],['sfollow','follow'],['spd','pd']])$(id).checked=!!s[k];
  $('sstart').value=s.start;$('shlr').value=s.hlr;$('strshow').checked=!!qs().tr;
  if(!$('slang').options.length)langPicker($('slang'));if(!$('strsel').options.length)$('strsel').innerHTML=TRS.map(x=>`<option value="${x[0]}">${esc(x[2])} · ${esc(x[3])}</option>`).join('');$('strsel').value=trKey();
  $('sadj').innerHTML=PADJ.map(([k,n])=>`<div class="sadjr"><span>${esc(T_(n))}</span><button type="button" class="item" data-adj="${k}" data-d="-1" aria-label="${esc(T_(n))} −1">−</button><b class="num" aria-live="polite">${s.adj[k]>0?'+':''}${s.adj[k]} ${esc(T_('min'))}</b><button type="button" class="item" data-adj="${k}" data-d="1" aria-label="${esc(T_(n))} +1">+</button></div>`).join('')}
@@ -1692,7 +1696,7 @@ chipSet('sclk',v=>{const n=+v;if(n===12||n===24){setS('clk',n);draw()}});
 chipSet('srec',v=>{if(['ayyoub','hudhaifi'].includes(v)){db.arec=v;save();settings()}});
 chipSet('sspd',v=>{const n=+v;if([0.75,1,1.25].includes(n)){db.aspd=n;save();settings()}});
 $('sar').addEventListener('input',e=>{const n=Math.round(+e.target.value*10)/10;if(n>=0.8&&n<=1.8)setS('ar',n)});
-for(const [id,k] of [['shc','hc'],['sbold','bold'],['seasy','easy'],['sul','ul'],['srm','rm'],['shap','hap'],['sfollow','follow']])$(id).addEventListener('change',e=>setS(k,e.target.checked));
+for(const [id,k] of [['shc','hc'],['sbold','bold'],['seasy','easy'],['sul','ul'],['srm','rm'],['shap','hap'],['sfollow','follow'],['spd','pd']])$(id).addEventListener('change',e=>{setS(k,e.target.checked);if(k==='pd')draw()});
 $('sstart').addEventListener('change',e=>{if(['today','prayer','quran','reflect','events'].includes(e.target.value))setS('start',e.target.value)});
 $('shlr').addEventListener('change',e=>{if(['auto','middleofthenight','seventhofthenight','twilightangle'].includes(e.target.value)){setS('hlr',e.target.value);draw();if(typeof ntSchedule==='function')ntSchedule(false)}});
 $('sadj').addEventListener('click',e=>{const b=e.target.closest('[data-adj]');if(!b)return;const s=ST(),k=b.dataset.adj;if(!(k in s.adj))return;s.adj[k]=Math.max(-30,Math.min(30,s.adj[k]+(+b.dataset.d)));db.set=s;save();settings();draw();if(typeof ntSchedule==='function')ntSchedule(false)});
@@ -1709,7 +1713,7 @@ document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===v||(v==='adhkar
 addEventListener('hashchange',route);
 
 const vib=n=>{if(!ST().hap)return;if(NATIVE){try{const H=CP('Haptics');if(H){H.impact({style:n>15?'MEDIUM':'LIGHT'});return}}catch(e){}}try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;if(exToday()&&['fajr','dhuhr','asr','maghrib','isha'].includes(b.dataset.id))return;T.done[b.dataset.id]=!T.done[b.dataset.id];vib(10);save();draw()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;if(exToday()&&!disc()&&['fajr','dhuhr','asr','maghrib','isha'].includes(b.dataset.id))return;T.done[b.dataset.id]=!T.done[b.dataset.id];vib(10);save();draw()});
 $('ptimes').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;T.done[b.dataset.pk]=!T.done[b.dataset.pk];vib(10);save();draw()});
 $('tap').addEventListener('click',()=>{T.dhikr=(T.dhikr||0)+1;T.tc=(T.tc||0)+1;vib(T.tc===tgt()?80:12);save();draw()});
 $('tphr').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const v=b.dataset.p;if(v==='add'){$('phf').hidden=!$('phf').hidden;if(!$('phf').hidden)$('phi').focus();return}if(v==='del'){const i=(db.tp|0)-phrases.length;if(i>=0){phc().splice(i,1);db.tp=0;T.tc=0;save();draw()}return}db.tp=+v;T.tc=0;save();draw()});
@@ -1754,7 +1758,7 @@ else if(k==='tzt'&&['p','a','h','n','b','j'].includes(v))out.tzt=v;
 else if(k==='qa'&&Array.isArray(v))out.qa=v.slice(0,20).filter(x=>x&&typeof x.q==='string'&&x.a&&typeof x.a==='object').map(x=>{const a=x.a,S=(s,n)=>typeof s==='string'?s.slice(0,n):'';return{q:x.q.slice(0,600),ts:num(x.ts,1e14),a:{answer:S(a.answer,2500),diff:S(a.diff,800),note:S(a.note,300),scholar:!!a.scholar,unsure:!!a.unsure,safety:!!a.safety,quran:(Array.isArray(a.quran)?a.quran:[]).slice(0,6).map(r=>({s:num(r&&r.s,114),a:num(r&&r.a,300)})),hadith:(Array.isArray(a.hadith)?a.hadith:[]).slice(0,4).filter(z=>z&&typeof z.t==='string').map(z=>({c:S(z.c,80),n:S(z.n,20),t:S(z.t,500)}))}}});
 else if(k==='ntf'&&v&&typeof v==='object')out.ntf={p:v.p===true,a:v.a===true,m:v.m===true,e:v.e===true};
 else if(k==='hadj'&&[-2,-1,0,1,2].includes(v))out.hadj=v;else if(k==='hm'&&['uq','calc','local','ma','pk'].includes(v))out.hm=v;else if(k==='hmSet'&&v===true)out.hmSet=true;else if(k==='haid'&&v&&typeof v==='object'){out.haid=v.on===true&&/^\d{4}-\d{2}-\d{2}$/.test(v.start)?{on:true,start:v.start}:{on:false}}else if(k==='qf'&&v&&typeof v==='object'&&!Array.isArray(v)){const q={};for(const [a,b] of Object.entries(v))if(/^\d{4}$/.test(a)&&Number.isInteger(b)&&b>=0&&b<=30)q[a]=b;out.qf=q}
-else if(k==='set'&&v&&typeof v==='object'&&!Array.isArray(v)){const s={};if([0.9,1,1.15,1.3].includes(v.fs))s.fs=v.fs;if(typeof v.ar==='number'&&v.ar>=0.8&&v.ar<=1.8)s.ar=Math.round(v.ar*10)/10;for(const b of ['hc','bold','easy','ul','rm','hap','follow'])if(typeof v[b]==='boolean')s[b]=v[b];if(['auto','light','dark'].includes(v.th))s.th=v.th;if(v.clk===12||v.clk===24)s.clk=v.clk;if(['today','prayer','quran','reflect','events'].includes(v.start))s.start=v.start;if(['auto','middleofthenight','seventhofthenight','twilightangle'].includes(v.hlr))s.hlr=v.hlr;if(v.adj&&typeof v.adj==='object'){s.adj={};for(const p of ['fajr','sunrise','dhuhr','asr','maghrib','isha']){const n=v.adj[p];s.adj[p]=Number.isInteger(n)&&n>=-30&&n<=30?n:0}}out.set=s}
+else if(k==='set'&&v&&typeof v==='object'&&!Array.isArray(v)){const s={};if([0.9,1,1.15,1.3].includes(v.fs))s.fs=v.fs;if(typeof v.ar==='number'&&v.ar>=0.8&&v.ar<=1.8)s.ar=Math.round(v.ar*10)/10;for(const b of ['hc','bold','easy','ul','rm','hap','follow','pd'])if(typeof v[b]==='boolean')s[b]=v[b];if(['auto','light','dark'].includes(v.th))s.th=v.th;if(v.clk===12||v.clk===24)s.clk=v.clk;if(['today','prayer','quran','reflect','events'].includes(v.start))s.start=v.start;if(['auto','middleofthenight','seventhofthenight','twilightangle'].includes(v.hlr))s.hlr=v.hlr;if(v.adj&&typeof v.adj==='object'){s.adj={};for(const p of ['fajr','sunrise','dhuhr','asr','maghrib','isha']){const n=v.adj[p];s.adj[p]=Number.isInteger(n)&&n>=-30&&n<=30?n:0}}out.set=s}
 else if(k==='qtr'&&typeof v==='string'&&Object.prototype.hasOwnProperty.call(TRM,v))out.qtr=v;
 else if(k==='hcust'&&Array.isArray(v))out.hcust=v.filter(c=>c&&/^c[a-z0-9]{1,12}$/.test(c.id)&&typeof c.n==='string').slice(0,15).map(c=>({id:c.id,n:c.n.slice(0,40)}));
 else if(k==='hsel'&&Array.isArray(v))out.hsel=v.filter(x=>typeof x==='string'&&/^[a-z0-9]{1,13}$/.test(x)).slice(0,20);
