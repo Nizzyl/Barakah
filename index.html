@@ -565,7 +565,7 @@ details summary::-webkit-details-marker{display:none}details summary{list-style:
 <section class="view" id="v-reflect" aria-label="Reflect" hidden>
 <div class="card prob"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.5 6.5 7.8-.8-.8 7.8L38 21l-6.5 4.5.8 7.8-7.8-.8L20 39l-4.5-6.5-7.8.8.8-7.8L2 21l6.5-4.5-.8-7.8 7.8.8z" fill="#F0A93E"/></svg><div><strong>Barakah Pro</strong><div style="font-size:14px;color:#D9DEF2" id="protxt">Free for everyone while we launch</div></div></div>
 <div id="rflock" class="card" hidden><h3 style="font-size:22px">Unlock your reflection journal</h3><p class="small">Intentions, muhasabah, tadabbur notes and your to-do list are part of Barakah Pro.</p><a class="cta" href="#me" style="display:grid;place-items:center;text-decoration:none">See Barakah Pro</a></div>
-<div class="pills" role="tablist" aria-label="Tazkiyah sections"><button role="tab" data-tz="p">Practise</button><button role="tab" data-tz="a" class="web-only">Ask</button><button role="tab" data-tz="h">Habits</button><button role="tab" data-tz="n">99 Names</button><button role="tab" data-tz="b">Balance</button><button role="tab" data-tz="j">Journal</button></div>
+<div class="pills" role="tablist" aria-label="Tazkiyah sections"><button role="tab" data-tz="p">Practise</button><button role="tab" data-tz="a" class="web-only">Ask</button><button role="tab" data-tz="h">Habits</button><button role="tab" data-tz="n">99 Names</button><button role="tab" data-tz="b">Balance</button><button role="tab" data-tz="j">Journal</button><button role="tab" data-tz="w">Reflections</button></div>
 <div id="tzp" style="display:grid;gap:14px">
 <div class="card"><div class="head"><strong>Today's focus</strong><span class="small num" id="tzlc"></span></div><p class="small" style="margin:6px 0 0">One Name of Allah, one passage of the Quran and one hadith. Learn it, reflect on it, then live it today. What you live goes into your review deck, so it stays with you.</p></div>
 <div id="tzf" style="display:grid;gap:14px"></div>
@@ -584,6 +584,39 @@ details summary::-webkit-details-marker{display:none}details summary{list-style:
 </div>
 <div id="qout" style="display:grid;gap:14px" aria-live="polite"></div>
 <div class="card"><strong>Your recent questions</strong><div class="slist" id="qhist" style="max-height:300px"></div></div>
+</div>
+<style>
+.rfk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.rfk button{min-height:56px;border-radius:16px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);font-weight:700;font-size:12.5px;display:grid;place-items:center;gap:2px;padding:6px 2px}
+.rfk button span{font-size:18px}.rfk button[aria-checked=true]{border-color:var(--gold);background:light-dark(#FCF4E4,#1D1A0E)}
+.rfq{margin-top:12px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#0B1332,#1A2C70);color:#F4F3FA;border:1px solid rgba(226,179,87,.3)}
+.rfq .ar{font-family:"Amiri Quran","Amiri",serif;direction:rtl;text-align:center;font-size:26px;line-height:2;color:#FFD892}
+.rfq .en{font-size:15px;line-height:1.55;color:#E6E8F5;text-align:center}.rfq .src{font-size:12.5px;color:#B9BFDB;text-align:center;margin-top:6px}
+.rfpick{display:flex;gap:8px;margin-top:10px}.rfpick .inp{flex:1}.rfpick button{flex:none;width:auto;padding:0 16px}
+.rfi{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card2)}
+.rfi .when{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut);font-weight:700}
+.rfi .qt{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--card);border-left:3px solid var(--gold);font-size:13.5px;color:var(--mut)}
+.rfi .qt .ar{font-family:"Amiri Quran","Amiri",serif;direction:rtl;font-size:20px;color:var(--ink);display:block}
+.rfi .tx{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.rfi .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.rfi .acts button,.rfi .acts a{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.rfi .acts .waa{background:#25D366;border-color:#25D366;color:#06301A}
+</style>
+<div id="tzw" style="display:grid;gap:14px" hidden>
+<div class="card"><div class="head"><strong>Write a reflection</strong><span class="tag">Saved on this phone</span></div>
+<p class="small" style="margin:6px 0 0">Choose what you're reflecting on, write what it means to you, and keep it with the date and time.</p>
+<div class="rfk" role="radiogroup" aria-label="Reflect on"><button type="button" role="radio" data-rk="n"><span aria-hidden="true">✨</span>Name of Allah</button><button type="button" role="radio" data-rk="q"><span aria-hidden="true">📖</span>Quran</button><button type="button" role="radio" data-rk="h"><span aria-hidden="true">📜</span>Hadith</button><button type="button" role="radio" data-rk="o"><span aria-hidden="true">💭</span>Anything</button></div>
+<div class="rfpick" id="rfpn" hidden><select class="inp" id="rfns" aria-label="Choose a Name of Allah"></select></div>
+<div class="rfpick" id="rfpq" hidden><input class="inp" id="rfqi" inputmode="numeric" placeholder="Surah:ayah, e.g. 2:286" aria-label="Surah and ayah" maxlength="7"><button type="button" class="ghost" id="rfqgo">Show</button></div>
+<button type="button" class="ghost" id="rfrnd" style="margin-top:10px">🎲 Give me a random one</button>
+<div class="rfq" id="rfq" hidden></div>
+<label class="f">Your reflection<textarea class="inp" id="rftx" maxlength="2000" style="min-height:130px;font-size:15px;padding:12px 14px" placeholder="What does this mean to you? How will you live it today?"></textarea></label>
+<label class="f">Date and time<input class="inp" id="rfdt" type="datetime-local"></label>
+<button class="cta" type="button" id="rfsave" style="margin-top:14px">Save reflection</button>
+<div class="small" id="rfmsg" aria-live="polite" style="margin-top:6px"></div></div>
+<div class="card"><div class="head"><strong>Your reflections</strong><span class="small num" id="rfcount"></span></div>
+<div class="web-only" id="rfcirc" hidden style="margin-top:10px"><label class="f" style="margin:0">Share with a group<select class="inp" id="rfcs"></select></label><a href="#circle" class="small" style="display:inline-block;margin-top:6px;color:var(--gold);font-weight:700">+ Create a new group</a></div>
+<input class="inp" id="rfsq" type="search" placeholder="Search your reflections" aria-label="Search your reflections" style="margin-top:12px" maxlength="60">
+<div id="rflist" style="display:grid;gap:10px;margin-top:12px"></div></div>
 </div>
 <div id="tzh" style="display:grid;gap:14px" hidden>
 <div class="card"><div class="head"><strong>Habit tracker</strong><span class="small num" id="hbc"></span></div><p class="small" style="margin:6px 0 0">Islamic habits fill in by themselves from the rest of the app. Tick your own habits here each day.</p></div>
@@ -1466,7 +1499,7 @@ $('recl').innerHTML=RECITERS.map((r,i)=>`<a class="srow" href="https://quran.com
 const NIYS=['I pray to please Allah alone, not to be seen','I give charity for Allah\'s reward, not for praise','I read the Quran to draw closer to Allah','I fast out of faith and hope of reward','I help others for the sake of Allah'];
 const L=(k)=>Array.isArray(db[k])?db[k]:(db[k]=[]);
 const fmtD=k=>new Date(k+'T12:00:00').toLocaleDateString(LC,{weekday:'short',day:'numeric',month:'short'});
-function reflect(){const ok=proOK(),tab=['p','a','h','n','b','j'].includes(db.tzt)&&!((NATIVE||PWA)&&db.tzt==='a')?db.tzt:'p';document.querySelectorAll('[data-tz]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tz===tab));$('tzn').hidden=tab!=='n';$('tzp').hidden=tab!=='p'||!ok;$('tzh').hidden=tab!=='h'||!ok;$('tza').hidden=tab!=='a'||!ok;if(tab==='a'&&ok){askHist();aiGate()}$('tzb').hidden=tab!=='b'||!ok;$('rfwrap').hidden=tab!=='j'||!ok;$('rflock').hidden=ok||tab==='n';if(ok){habits();balance()}$('protxt').textContent=PRO_FREE_PREVIEW?'Free for everyone while we launch':(ok?'Active':'Part of Barakah Pro');names();if(!ok)return;tz();
+function reflect(){const ok=proOK(),tab=['p','a','h','n','b','j','w'].includes(db.tzt)&&!((NATIVE||PWA)&&db.tzt==='a')?db.tzt:'p';document.querySelectorAll('[data-tz]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tz===tab));$('tzn').hidden=tab!=='n';$('tzp').hidden=tab!=='p'||!ok;$('tzh').hidden=tab!=='h'||!ok;$('tza').hidden=tab!=='a'||!ok;if(tab==='a'&&ok){askHist();aiGate()}$('tzb').hidden=tab!=='b'||!ok;$('rfwrap').hidden=tab!=='j'||!ok;$('rflock').hidden=ok||tab==='n'||tab==='w';$('tzw').hidden=tab!=='w';if(tab==='w')rfUI();if(ok){habits();balance()}$('protxt').textContent=PRO_FREE_PREVIEW?'Free for everyone while we launch':(ok?'Active':'Part of Barakah Pro');names();if(!ok)return;tz();
 const niy=L('niy');$('niyl').innerHTML=niy.map((t,i)=>`<div class="trow"><span class="tx">${esc(t)}</span><button class="del" data-nd="${i}" aria-label="Remove this intention">×</button></div>`).join('')||'<p class="small">No intentions yet. Add your own or pick one below.</p>';
 $('niys').innerHTML=NIYS.filter(s=>!niy.includes(s)).map(s=>`<button type="button" data-ns="${esc(s)}">+ ${esc(s)}</button>`).join('');
 const nd=dayKeys().filter(k=>db[k].niyr).length;
@@ -2092,6 +2125,45 @@ const host=CPPL.map(p=>p.c.find(x=>x.id===id)).find(Boolean);if(!host){m.textCon
 cWrite(d=>{d.c.push({id,n:host.n,k:host.k})}).then(ok=>{if(ok){$('cijc').value='';m.textContent=T_('You\u2019ve joined {0}.',host.n);CSEL=id;ciRender()}})});
 const ciTxt=c=>T_('Assalamu alaikum! Join our circle \u201C{0}\u201D on Barakah Circle so we can share hadith, reflections and good deeds together. Open the app, go to Me \u2192 Circles and enter the code {1}: {2}',c.n,c.id.slice(0,5)+'-'+c.id.slice(5),APPURL);
 /*SF*/
+// ===== Reflections: write about a Name, verse or hadith, save with date and time, share =====
+let RFK='n',RFR='',RFDEL='';
+const rfL=()=>Array.isArray(db.rfl)?db.rfl:(db.rfl=[]);
+const rfLocal=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+function rfItem(k,ref){if(k==='n'){const i=+String(ref).slice(1),n=NAMES[i];return n?{ar:n[0],en:n[1]+': '+HT(n[2]),src:T_('Name of Allah {0} of 99',i+1),txt:n[1]+' ('+n[0]+'): '+HT(n[2])}:null}
+if(k==='h'){const i=+String(ref).slice(1),h=hadith[i];return h?{ar:'',en:'\u201C'+HT(h[0])+'\u201D',src:T_('The Prophet \uFDFA')+', '+h[1],txt:'\u201C'+HT(h[0])+'\u201D \u2014 '+h[1]}:null}
+if(k==='q'){const m=String(ref).match(/^(\d+):(\d+)$/);if(!m||!Q)return null;const s0=+m[1],a0=+m[2];if(!verseOK(s0,a0))return null;const v=verseObj(s0,a0);return{ar:v.arabic,en:v.english||'',src:v.surah+' '+s0+':'+a0,txt:(v.english?'\u201C'+v.english+'\u201D ':'')+'(Quran '+s0+':'+a0+')'}}return null}
+function rfShow(){const it=rfItem(RFK,RFR),q=$('rfq');q.hidden=!it;if(it)q.innerHTML=(it.ar?`<div class="ar">${esc(it.ar)}</div>`:'')+(it.en?`<div class="en">${esc(it.en)}</div>`:'')+`<div class="src">${esc(it.src)}</div>`}
+function rfKind(k){RFK=k;document.querySelectorAll('[data-rk]').forEach(b=>b.setAttribute('aria-checked',b.dataset.rk===k));$('rfpn').hidden=k!=='n';$('rfpq').hidden=k!=='q';$('rfrnd').hidden=k==='o';
+if(k==='o')RFR='';else if(k==='n'&&!/^n\d+$/.test(RFR))RFR='n'+$('rfns').value;else if(k==='h'&&!/^h\d+$/.test(RFR))RFR='h'+Math.floor(Math.random()*hadith.length);else if(k==='q'&&!/^\d+:\d+$/.test(RFR)){RFR='';}rfShow()}
+async function rfRandom(){if(RFK==='n'){const i=Math.floor(Math.random()*NAMES.length);$('rfns').value=i;RFR='n'+i}else if(RFK==='h')RFR='h'+Math.floor(Math.random()*hadith.length);
+else if(RFK==='q'){await loadQ();await loadP();if(!Q)return;const s0=1+Math.floor(Math.random()*114),a0=1+Math.floor(Math.random()*Q[s0-1][3].length);RFR=s0+':'+a0;$('rfqi').value=RFR}rfShow()}
+function rfTxt(r){const it=rfItem(r.k,r.ref),d=new Date(r.at);return T_('My reflection')+' \u00B7 '+d.toLocaleDateString(LC,{day:'numeric',month:'long',year:'numeric'})+'\n\n'+(it?it.txt+'\n\n':'')+r.x+'\n\n\u2014 '+T_('Shared from Barakah Circle')+' '+APPURL}
+async function rfUI(){$('rfns').innerHTML||($('rfns').innerHTML=NAMES.map((n,i)=>`<option value="${i}">${i+1}. ${esc(n[1])} \u00B7 ${esc(HT(n[2]))}</option>`).join(''));
+if(!$('rfdt').value)$('rfdt').value=rfLocal(Date.now());if(!document.querySelector('[data-rk][aria-checked=true]'))rfKind(RFK);
+if(RFK==='q'||rfL().some(r=>r.k==='q')){await loadQ();await loadP()}rfList();rfCirc()}
+function rfList(){const q=$('rfsq').value.trim().toLowerCase(),all=rfL().slice().sort((a,b)=>b.at-a.at);$('rfcount').textContent=all.length||'';
+const L2=q?all.filter(r=>(r.x+' '+((rfItem(r.k,r.ref)||{}).txt||'')).toLowerCase().includes(q)):all,canC=!$('rfcirc').hidden;
+$('rflist').innerHTML=L2.length?L2.slice(0,200).map(r=>{const it=rfItem(r.k,r.ref),d=new Date(r.at),wa='https://wa.me/?text='+encodeURIComponent(rfTxt(r));
+return`<article class="rfi"><div class="when"><span>${esc(d.toLocaleDateString(LC,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</span><span>${esc(d.toLocaleTimeString(LC,{hour:'2-digit',minute:'2-digit',hourCycle:ST().clk===12?'h12':'h23'}))}</span></div>${it?`<div class="qt">${it.ar?`<span class="ar">${esc(it.ar)}</span>`:''}${it.en?`<span style="display:block;color:var(--ink)">${esc(it.en.length>170?it.en.slice(0,170)+'…':it.en)}</span>`:''}${esc(it.src)}</div>`:''}<div class="tx">${esc(r.x)}</div>
+<div class="acts"><a class="waa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a><button type="button" data-rfs="${esc(r.id)}">Share</button>${canC?`<button type="button" data-rfc="${esc(r.id)}">Post to group</button>`:''}<button type="button" data-rfd="${esc(r.id)}" style="color:#C0392B">${RFDEL===r.id?esc(T_('Tap again to delete')):esc(T_('Delete'))}</button></div></article>`}).join('')
+:`<p class="small" style="margin:0">${esc(q?T_('No reflections match your search.'):T_('Your saved reflections will appear here, with the date and time you wrote them.'))}</p>`}
+async function rfCirc(){const box=$('rfcirc');if(NATIVE||PWA){box.hidden=true;return}let ok=false;try{ok=await Promise.race([ciInit(),new Promise(r=>setTimeout(()=>r(false),4000))])}catch(e){}
+if(ok){for(let i=0;i<50&&!CLIVE;i++)await new Promise(r=>setTimeout(r,100))}const cs=ok&&CME?mine().c:[];box.hidden=!ok;if(!ok)return rfList();const cur=$('rfcs').value;$('rfcs').innerHTML=cs.length?cs.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join(''):`<option value="">${esc(T_('No groups yet'))}</option>`;if(cs.some(c=>c.id===cur))$('rfcs').value=cur;rfList()}
+document.querySelector('.rfk').addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(b){rfKind(b.dataset.rk);if(b.dataset.rk==='q'){loadQ();loadP()}}});
+$('rfns').addEventListener('change',()=>{RFR='n'+$('rfns').value;rfShow()});
+const rfQ=async()=>{await loadQ();await loadP();const v=$('rfqi').value.trim().replace(/[^\d:]/g,'');if(/^\d+:\d+$/.test(v)&&rfItem('q',v)){RFR=v;$('rfmsg').textContent=''}else $('rfmsg').textContent=T_('Type a surah and ayah like 2:286.');rfShow()};
+$('rfqgo').addEventListener('click',rfQ);$('rfqi').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();rfQ()}});
+$('rfrnd').addEventListener('click',rfRandom);
+$('rfsave').addEventListener('click',()=>{const x=$('rftx').value.trim().slice(0,2000);if(!x){$('rfmsg').textContent=T_('Write your reflection first.');$('rftx').focus();return}
+if(RFK==='q'&&!rfItem('q',RFR)){$('rfmsg').textContent=T_('Choose a verse first, or pick Anything.');return}
+let at=Date.parse($('rfdt').value);if(!isFinite(at))at=Date.now();rfL().push({id:rnd(10),at,k:RFK,ref:RFK==='o'?'':RFR,x});save();
+$('rftx').value='';$('rfdt').value=rfLocal(Date.now());$('rfmsg').textContent=T_('Saved. May Allah put barakah in it.');rfList()});
+$('rfsq').addEventListener('input',rfList);
+$('rflist').addEventListener('click',async e=>{const s0=e.target.closest('[data-rfs]'),c=e.target.closest('[data-rfc]'),d=e.target.closest('[data-rfd]');
+if(s0){const r=rfL().find(x=>x.id===s0.dataset.rfs);if(r)shareTxt(rfTxt(r),$('rfmsg'));return}
+if(c){const r=rfL().find(x=>x.id===c.dataset.rfc),cid=$('rfcs').value;if(!r)return;if(!cid){location.hash='#circle';return}const it=rfItem(r.k,r.ref);CSEL=cid;const ok=await ciPost('r',((it?it.txt+'\n\n':'')+r.x).slice(0,500));if(ok){const cn=(mine().c.find(x=>x.id===cid)||{}).n||'';$('rfmsg').textContent=T_('Posted to {0}.',cn);toast(T_('Posted to {0}.',cn))}else $('rfmsg').textContent=$('cimsg').textContent||T_('That didn\u2019t post. Try again.');return}
+if(d){const id=d.dataset.rfd;if(RFDEL!==id){RFDEL=id;rfList();setTimeout(()=>{if(RFDEL===id){RFDEL='';rfList()}},4000);return}RFDEL='';db.rfl=rfL().filter(x=>x.id!==id);save();rfList()}});
+
 // ===== Scroll intention, 5-second pause, breaks and daily lock =====
 const SFK='barakah_sf';let SF={};try{const r=JSON.parse(localStorage.getItem(SFK)||'{}');if(r&&typeof r==='object')SF=r}catch(e){}
 const sfN=(v,d,mx)=>{v=+v;return isFinite(v)&&v>=0&&v<=mx?Math.floor(v):d};
@@ -2156,7 +2228,7 @@ if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==='object'){const d={done:{},dhikr
 else if(k==='guard'&&v&&typeof v==='object')out.guard={on:!!v.on,lock:!!v.lock};
 else if(k==='qr'&&v&&typeof v==='object'){const q={done:{},bm:null,tr:v.tr?1:0};if(v.done&&typeof v.done==='object')for(const i of Object.keys(v.done)){const n=+i;if(Number.isInteger(n)&&n>=0&&n<114)q.done[n]=1}if(Array.isArray(v.bm)&&Number.isInteger(v.bm[0])&&Number.isInteger(v.bm[1])&&v.bm[0]>=0&&v.bm[0]<114&&v.bm[1]>=0&&v.bm[1]<300)q.bm=[v.bm[0],v.bm[1]];out.qr=q}
 else if(k==='tp')out.tp=num(v,phrases.length+9);
-else if(k==='tzt'&&['p','a','h','n','b','j'].includes(v))out.tzt=v;
+else if(k==='tzt'&&['p','a','h','n','b','j','w'].includes(v))out.tzt=v;
 else if(k==='qa'&&Array.isArray(v))out.qa=v.slice(0,20).filter(x=>x&&typeof x.q==='string'&&x.a&&typeof x.a==='object').map(x=>{const a=x.a,S=(s,n)=>typeof s==='string'?s.slice(0,n):'';return{q:x.q.slice(0,600),ts:num(x.ts,1e14),a:{answer:S(a.answer,2500),diff:S(a.diff,800),note:S(a.note,300),scholar:!!a.scholar,unsure:!!a.unsure,safety:!!a.safety,quran:(Array.isArray(a.quran)?a.quran:[]).slice(0,6).map(r=>({s:num(r&&r.s,114),a:num(r&&r.a,300)})),hadith:(Array.isArray(a.hadith)?a.hadith:[]).slice(0,4).filter(z=>z&&typeof z.t==='string').map(z=>({c:S(z.c,80),n:S(z.n,20),t:S(z.t,500)}))}}});
 else if(k==='ntf'&&v&&typeof v==='object')out.ntf={p:v.p===true,a:v.a===true,m:v.m===true,e:v.e===true};
 else if(k==='hadj'&&[-2,-1,0,1,2].includes(v))out.hadj=v;else if(k==='hm'&&['uq','calc','local','ma','pk'].includes(v))out.hm=v;else if(k==='hmSet'&&v===true)out.hmSet=true;else if(k==='at'&&v&&typeof v==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(v.d)&&Array.isArray(v.k))out.at={d:v.d,k:v.k.filter(x=>['fajr','dhuhr','asr','maghrib','isha'].includes(x)).slice(0,5)};else if(k==='haid'&&v&&typeof v==='object'){out.haid=v.on===true&&/^\d{4}-\d{2}-\d{2}$/.test(v.start)?{on:true,start:v.start}:{on:false}}else if(k==='qf'&&v&&typeof v==='object'&&!Array.isArray(v)){const q={};for(const [a,b] of Object.entries(v))if(/^\d{4}$/.test(a)&&Number.isInteger(b)&&b>=0&&b<=30)q[a]=b;out.qf=q}
@@ -2172,6 +2244,7 @@ else if(k==='mist'&&Array.isArray(v))out.mist=v.filter(m=>m&&Number.isInteger(m.
 else if(k==='hview'&&typeof v==='string'&&/^[a-z0-9]{1,13}$/.test(v))out.hview=v;
 else if(k==='midd'&&typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v))out.midd=v;
 else if(k==='tz'&&v&&typeof v==='object'&&!Array.isArray(v)){out.tz={};for(const id of Object.keys(v).slice(0,400)){const c=v[id];if(/^[nvh]\d{1,3}$/.test(id)&&c&&typeof c==='object')out.tz[id]={b:num(c.b,6),due:num(c.due,1e7)}}}
+else if(k==='rfl'&&Array.isArray(v))out.rfl=v.filter(x=>x&&typeof x.x==='string'&&isFinite(+x.at)).slice(0,1000).map(x=>({id:String(x.id||'').slice(0,12),at:+x.at,k:['n','q','h','o'].includes(x.k)?x.k:'o',ref:String(x.ref||'').slice(0,12),x:x.x.slice(0,2000)}));
 else if(k==='niy'&&Array.isArray(v))out.niy=v.filter(x=>typeof x==='string').slice(0,30).map(x=>x.slice(0,200));
 else if(k==='todo'&&Array.isArray(v))out.todo=v.filter(x=>x&&typeof x.t==='string').slice(0,200).map(x=>({t:x.t.slice(0,120),d:!!x.d}));
 else if(k==='tad'&&Array.isArray(v))out.tad=v.filter(x=>x&&Number.isInteger(x.s)&&x.s>=0&&x.s<114&&Number.isInteger(x.a)&&x.a>=0&&x.a<300&&typeof x.t==='string').slice(0,2000).map(x=>({s:x.s,a:x.a,t:x.t.slice(0,2000),ts:isFinite(+x.ts)?+x.ts:Date.now()}));
