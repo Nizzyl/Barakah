@@ -1,0 +1,4 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Sending cards</title><p id="s">Sending…</p><script>
+(async()=>{try{if(!window.opener){s.textContent='No opener';return}const out=[];for(const n of [1,2,3]){const r=await fetch('winter-cards-'+n+'.jpg');out.push(await r.arrayBuffer())}
+window.opener.postMessage({barakahCards:out},'https://www.facebook.com',out);s.textContent='Sent';setTimeout(()=>window.close(),800)}catch(e){s.textContent='Error '+e.message}})();
+</script>
